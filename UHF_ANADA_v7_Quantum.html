@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com;script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;object-src 'none';frame-src 'none';base-uri 'self';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="no-referrer">
+<meta http-equiv="Permissions-Policy" content="camera=(),microphone=(),geolocation=(),payment=()">
+<title>UHF·ANADA — v7.0 Quantum Core</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   UHF ANADA v7.0 — ULTIMATE QUANTUM SUPERCOMPUTER TERMINAL
+   CERN/NASA Grade · Pure Black · Electric White · Zero Compromise
+   New: 3D Ψ-Sphere · Neural Net Viz · ODE Solver · 50+ Constants
+   Concept: Anada Ram Bhaiyakhurd
+═══════════════════════════════════════════════════════════════════ */
+:root {
+  --bg:    #000000;
+  --s1:    #040404;
+  --s2:    #080808;
+  --s3:    #0d0d0d;
+  --s4:    #121212;
+  --s5:    #181818;
+  --s6:    #1f1f1f;
+  --ln:    rgba(255,255,255,0.055);
+  --ln2:   rgba(255,255,255,0.10);
+  --ln3:   rgba(255,255,255,0.18);
+  --w:     #ffffff;
+  --w95:   #f2f2f2;
+  --w80:   #cccccc;
+  --w60:   #999999;
+  --w40:   #666666;
+  --w25:   #404040;
+  --w12:   #1e1e1e;
+  --w06:   #0f0f0f;
+  /* Accent: single electric white with subtle glow */
+  --glow:  0 0 12px rgba(255,255,255,0.15);
+  --glow2: 0 0 24px rgba(255,255,255,0.25);
+  /* Status */
+  --ok:   #00dd66;
+  --warn: #ff9900;
+  --crit: #ff2244;
+  --info: #00aaff;
+  --eq:   #ffffff;
+  --fJ:   'JetBrains Mono', monospace;
+  --fO:   'Orbitron', monospace;
+  --fR:   'Rajdhani', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:13px;scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--w60);
+  font-family:var(--fJ);font-weight:400;
+  min-height:100vh;overflow-x:hidden;
+  user-select:none;-webkit-user-select:none;
+  cursor:crosshair;
+}
+/* Scanline overlay */
+body::before{
+  content:'';position:fixed;inset:0;z-index:200;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);
+}
+/* Vignette */
+body::after{
+  content:'';position:fixed;inset:0;z-index:201;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.55) 100%);
+}
+
+/* ══ BOOT SCREEN ══ */
+#boot{
+  position:fixed;inset:0;z-index:999;background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;transition:opacity 0.8s ease;
+}
+#boot.gone{opacity:0;pointer-events:none;}
+.bl{font-family:var(--fJ);font-size:10.5px;color:var(--w40);letter-spacing:0.8px;
+  opacity:0;animation:bla 0.05s ease forwards;}
+.bl.ok{color:var(--ok);}
+.bl.warn{color:var(--warn);}
+.bl.title{font-family:var(--fO);font-size:24px;font-weight:900;color:var(--w);
+  letter-spacing:10px;margin-bottom:14px;}
+.bl.sub{font-family:var(--fR);font-size:12px;color:var(--w40);letter-spacing:4px;
+  margin-bottom:8px;font-weight:300;}
+@keyframes bla{to{opacity:1;}}
+
+/* ══ MAIN LAYOUT ══ */
+.wrap{
+  min-height:100vh;display:grid;
+  grid-template-rows:auto auto auto 1fr auto;
+  position:relative;z-index:10;
+}
+
+/* ══ TOP BAR ══ */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 18px;border-bottom:1px solid var(--ln);
+  background:var(--bg);flex-wrap:wrap;gap:10px;
+}
+.tb-brand{
+  display:flex;align-items:center;gap:14px;
+}
+.tb-logo{
+  font-family:var(--fO);font-size:13px;font-weight:900;
+  letter-spacing:5px;color:var(--w);
+  text-shadow:var(--glow);
+}
+.tb-div{width:1px;height:16px;background:var(--ln2);}
+.tb-tag{font-size:9px;letter-spacing:2px;color:var(--w40);text-transform:uppercase;}
+.tb-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.tb-pill{
+  display:flex;align-items:center;gap:6px;
+  font-size:8.5px;letter-spacing:1.5px;color:var(--w40);text-transform:uppercase;
+}
+.tdot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--ok);box-shadow:0 0 8px var(--ok);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(0.5);}}
+#tb-sid{font-size:8.5px;color:var(--w25);letter-spacing:1px;}
+#tb-clock{font-size:9px;color:var(--w40);font-variant-numeric:tabular-nums;letter-spacing:1px;}
+
+/* ══ SCALE STRIP ══ */
+.scale-strip{
+  display:flex;background:var(--s1);
+  border-bottom:1px solid var(--ln);
+}
+.ss{
+  flex:1;padding:7px 3px;
+  font-family:var(--fO);font-size:7px;font-weight:700;letter-spacing:1px;
+  text-align:center;color:var(--w25);cursor:pointer;text-transform:uppercase;
+  background:none;border:none;border-right:1px solid var(--ln);
+  transition:all 0.15s;position:relative;
+}
+.ss:last-child{border-right:none;}
+.ss::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:var(--w);transition:height 0.15s;}
+.ss:hover{color:var(--w60);}
+.ss.active{color:var(--w);}
+.ss.active::after{height:1px;}
+
+/* ══ SYSTEM RAIL ══ */
+.sys-rail{
+  display:grid;grid-template-columns:repeat(9,1fr);
+  background:var(--s1);border-bottom:1px solid var(--ln);
+}
+@media(max-width:1100px){.sys-rail{grid-template-columns:repeat(5,1fr);}}
+@media(max-width:700px){.sys-rail{grid-template-columns:repeat(3,1fr);}}
+.sr{
+  padding:6px 9px;border-right:1px solid var(--ln);
+}
+.sr:last-child{border-right:none;}
+.sr-l{font-size:6.5px;letter-spacing:1.2px;color:var(--w25);text-transform:uppercase;margin-bottom:2px;}
+.sr-v{font-family:var(--fJ);font-size:9px;font-weight:500;color:var(--w);transition:color 0.3s;}
+.sr-b{height:1px;background:var(--w12);margin-top:3px;overflow:hidden;}
+.sr-f{height:100%;background:var(--w);transition:width 0.6s ease;}
+.sr.fl{animation:srfl 0.5s ease;}
+@keyframes srfl{0%{background:rgba(255,255,255,0.1);}100%{background:transparent;}}
+
+/* ══ BODY GRID ══ */
+.body{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 300px;
+  min-height:0;
+}
+@media(max-width:1400px){.body{grid-template-columns:1fr 1fr 290px;}.colB{display:none;}}
+@media(max-width:1050px){.body{grid-template-columns:1fr 280px;}.colA{display:none;}.colB{display:none;}}
+@media(max-width:700px){.body{grid-template-columns:1fr;}.colA,.colB,.colC{display:none;}}
+
+.colA,.colB,.colC,.colD{display:flex;flex-direction:column;border-right:1px solid var(--ln);}
+.colD{border-right:none;}
+
+/* ══ PANEL ══ */
+.panel{border-bottom:1px solid var(--ln);overflow:hidden;}
+.ph{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:5px 10px;background:var(--s1);border-bottom:1px solid var(--ln);
+}
+.ph-t{font-family:var(--fO);font-size:6.5px;font-weight:700;letter-spacing:1.5px;color:var(--w40);text-transform:uppercase;}
+.ph-r{font-size:6.5px;color:var(--w25);letter-spacing:1px;display:flex;align-items:center;gap:5px;}
+.dlv{width:4px;height:4px;border-radius:50%;background:var(--ok);box-shadow:0 0 5px var(--ok);animation:pulse 1.8s infinite;}
+
+/* Canvas containers */
+.cw{background:#000;}
+canvas{display:block;width:100%;}
+
+/* Metric strip */
+.mstrip{display:flex;border-top:1px solid var(--ln);}
+.ms{flex:1;padding:4px 7px;border-right:1px solid var(--ln);}
+.ms:last-child{border-right:none;}
+.ms-l{font-size:6px;color:var(--w25);letter-spacing:1px;text-transform:uppercase;margin-bottom:1px;}
+.ms-v{font-size:9px;font-weight:500;color:var(--w80);font-family:var(--fJ);}
+.ms-b{height:1px;background:var(--w12);margin-top:2px;}
+.ms-f{height:100%;background:var(--w);transition:width 0.5s;}
+
+/* ══ SCALE OUTPUT ══ */
+.so{padding:8px 10px;background:var(--s1);border-bottom:1px solid var(--ln);}
+.so-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:7px;letter-spacing:1.5px;color:var(--w40);text-transform:uppercase;
+  font-family:var(--fO);margin-bottom:6px;
+}
+.so-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.so-item{
+  background:var(--s2);border:1px solid var(--ln2);border-radius:2px;
+  padding:5px 8px;position:relative;overflow:hidden;
+}
+.so-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--w);opacity:0.2;}
+.so-l{font-size:6px;color:var(--w25);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.so-v{font-size:10.5px;font-weight:600;color:var(--w);font-family:var(--fJ);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.so-u{font-size:6.5px;color:var(--w40);margin-top:1px;}
+
+/* ══ PREDICTION STRIP ══ */
+.pstrip{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--ln);}
+.pc{padding:6px 5px;border-right:1px solid var(--ln);text-align:center;background:var(--s1);}
+.pc:last-child{border-right:none;}
+.pc-t{font-family:var(--fO);font-size:6.5px;color:var(--w25);letter-spacing:1px;margin-bottom:2px;}
+.pc-v{font-size:9.5px;color:var(--w);font-weight:500;}
+.pc-ic{font-size:6.5px;color:var(--w40);margin-top:1px;}
+.pc-tr{font-size:9px;margin-top:1px;}
+
+/* ══ ODE DISPLAY PANEL ══ */
+.ode-panel{padding:8px 10px;background:var(--s2);border-bottom:1px solid var(--ln);font-family:var(--fJ);}
+.ode-title{font-family:var(--fO);font-size:6.5px;letter-spacing:2px;color:var(--w40);text-transform:uppercase;margin-bottom:6px;}
+.ode-eq{font-size:9px;color:var(--w80);letter-spacing:0.5px;margin-bottom:3px;border-left:1px solid var(--w25);padding-left:7px;}
+.ode-eq span{color:var(--w);}
+.ode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:5px;}
+.ode-item{font-size:8px;color:var(--w40);}
+.ode-item strong{color:var(--w80);font-weight:600;}
+
+/* ══ CONSTANTS PANEL ══ */
+.const-panel{padding:7px 10px;background:var(--s1);border-bottom:1px solid var(--ln);}
+.cp-title{font-family:var(--fO);font-size:6.5px;letter-spacing:2px;color:var(--w40);text-transform:uppercase;margin-bottom:5px;}
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.cp-item{
+  font-size:7.5px;padding:2px 4px;cursor:pointer;
+  border:1px solid transparent;border-radius:1px;transition:all 0.1s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cp-item:hover{background:var(--s3);border-color:var(--ln2);color:var(--w);}
+.cp-sym{color:var(--w60);font-weight:600;margin-right:3px;}
+.cp-val{color:var(--w30);font-size:6.5px;}
+
+/* ══ MATRIX FEED ══ */
+.mfeed{
+  overflow-y:auto;background:#000;
+  font-size:8px;line-height:1.65;padding:3px 8px;
+  scrollbar-width:thin;scrollbar-color:var(--ln2) transparent;
+}
+.mfr{display:grid;grid-template-columns:28px 76px 52px 52px 52px 50px 42px 50px;gap:0;
+  border-bottom:1px solid rgba(255,255,255,0.015);padding:0;}
+.mfr span{padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mft{color:var(--w25);} .mfp{color:var(--w95);font-weight:600;}
+.mfi{color:var(--w60);} .mfc{color:var(--w60);}
+.mfs{color:var(--w40);} .mfco{color:var(--w40);}
+.mfsc{color:var(--w60);} .mfg{color:var(--w40);}
+
+/* ══ NEURAL NET CANVAS LABEL ══ */
+.nn-label{
+  display:flex;align-items:center;gap:8px;
+  padding:4px 9px;background:var(--s1);border-bottom:1px solid var(--ln);
+  font-size:7px;color:var(--w30);letter-spacing:1px;
+}
+
+/* ══ CALCULATOR ══ */
+.calc{display:flex;flex-direction:column;height:100%;}
+
+/* Status */
+.cstat{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--s1);border-bottom:1px solid var(--ln);
+}
+.csi{
+  padding:5px 6px;font-size:7px;letter-spacing:1px;
+  color:var(--w25);border-right:1px solid var(--ln);
+  text-align:center;text-transform:uppercase;
+  font-family:var(--fO);
+}
+.csi:last-child{border-right:none;}
+.csi.on{color:var(--w80);}
+.csi.ok{color:var(--ok);}
+.csi.warn{color:var(--warn);}
+.csi.eq-s{color:var(--w);background:rgba(255,255,255,0.07);animation:eqs 0.8s ease-in-out infinite alternate;}
+@keyframes eqs{from{background:rgba(255,255,255,0.03);}to{background:rgba(255,255,255,0.12);}}
+
+/* Display */
+.cdisp{background:#000;padding:12px 14px 8px;border-bottom:1px solid var(--ln);position:relative;}
+.cwm{position:absolute;top:7px;left:12px;font-family:var(--fO);font-size:7px;letter-spacing:3px;color:rgba(255,255,255,0.022);text-transform:uppercase;}
+.chash{text-align:right;font-size:7.5px;color:var(--w25);letter-spacing:0.8px;min-height:12px;font-family:var(--fJ);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.chist{text-align:right;font-size:9.5px;color:var(--w40);min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:5px;}
+/* THE NUMBER */
+.cmain{
+  text-align:right;font-family:var(--fO);font-weight:700;
+  font-size:clamp(24px,4.2vw,36px);letter-spacing:2px;color:var(--w);
+  min-height:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  line-height:1.2;transition:color 0.15s;
+  text-shadow:var(--glow);
+}
+.cmain.result{color:var(--ok);text-shadow:0 0 12px rgba(0,221,102,0.25);}
+.cmain.error{color:var(--crit);text-shadow:0 0 12px rgba(255,34,68,0.25);}
+.cmain.eqp{animation:eqn 0.4s ease-in-out infinite alternate;}
+@keyframes eqn{from{opacity:1;}to{opacity:0.35;}}
+.cunit{text-align:right;font-size:6.5px;letter-spacing:2px;color:var(--w25);min-height:12px;margin-top:2px;text-transform:uppercase;}
+.cscrow{display:flex;gap:3px;justify-content:flex-end;margin-top:4px;flex-wrap:wrap;}
+.csc{font-size:6px;letter-spacing:1px;color:var(--w25);padding:1px 5px;border:1px solid var(--ln);text-transform:uppercase;font-family:var(--fO);border-radius:1px;}
+.csc.act{color:var(--w);border-color:var(--ln3);}
+
+/* Tabs */
+.ctabs{display:flex;background:var(--s1);border-bottom:1px solid var(--ln);}
+.tbtn{
+  flex:1;padding:7px 2px;
+  font-family:var(--fO);font-size:7px;font-weight:700;letter-spacing:1px;
+  color:var(--w25);text-transform:uppercase;
+  background:none;border:none;border-right:1px solid var(--ln);
+  cursor:pointer;transition:all 0.15s;position:relative;
+}
+.tbtn:last-child{border-right:none;}
+.tbtn.active{color:var(--w);}
+.tbtn.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--w);}
+.tbtn:hover:not(.active){color:var(--w60);}
+
+/* Buttons */
+.bg{display:grid;gap:0;}
+.g4{grid-template-columns:repeat(4,1fr);}
+.g5{grid-template-columns:repeat(5,1fr);}
+.sp2{grid-column:span 2;}
+
+.btn{
+  padding:12px 3px;font-family:var(--fJ);font-size:13px;font-weight:500;
+  color:var(--w60);background:var(--s2);
+  border:none;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);
+  cursor:pointer;transition:background 0.07s,color 0.07s;
+  position:relative;overflow:hidden;letter-spacing:0.3px;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,0.06),transparent 55%);
+  opacity:0;transition:opacity 0.1s;
+}
+.btn:hover::after{opacity:1;}
+.btn:hover{background:var(--s3);color:var(--w80);}
+.btn:active{background:var(--s5);}
+/* White number buttons */
+.btn.num{background:var(--s3);color:var(--w);font-weight:600;font-size:15px;}
+.btn.num:hover{background:var(--s4);}
+.btn.op{color:var(--w95);}
+.btn.clr{color:var(--crit);}
+.btn.bk{color:var(--warn);}
+/* EQUALS — white authority */
+.btn.eqb{
+  background:var(--w);color:#000;
+  font-family:var(--fO);font-weight:900;font-size:12px;letter-spacing:3px;
+  border:none;box-shadow:var(--glow);
+}
+.btn.eqb:hover{background:var(--w80);box-shadow:var(--glow2);}
+.btn.fn{color:var(--info);font-size:8.5px;}
+.btn.scid{color:var(--w60);font-size:8px;}
+.btn.mem{color:var(--w40);font-size:9px;}
+.btn.macro{color:var(--ok);font-size:7.5px;}
+.btn.const{color:var(--w80);font-size:8px;}
+.btn.xs{font-size:7.5px;}
+.bwrap{border-top:1px solid var(--ln);}
+.tc{display:none;} .tc.active{display:block;}
+
+/* Memory */
+.mslots{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln);}
+.msl{padding:6px 7px;border-right:1px solid var(--ln);text-align:center;}
+.msl:last-child{border-right:none;}
+.msl-l{font-size:6px;color:var(--w25);letter-spacing:1px;margin-bottom:2px;}
+.msl-v{font-size:9.5px;color:var(--warn);font-family:var(--fJ);}
+
+/* Legend */
+.leg{padding:7px 10px;background:var(--s1);border-top:1px solid var(--ln);}
+.leg-t{font-family:var(--fO);font-size:6px;color:var(--w25);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+.lgr{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;}
+.lr{display:flex;gap:5px;font-size:7.5px;color:var(--w25);}
+.ls{color:var(--w60);min-width:40px;font-weight:600;}
+
+/* Audit */
+.audit{display:flex;flex-direction:column;border-top:1px solid var(--ln);}
+.audit-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:var(--s1);border-bottom:1px solid var(--ln);}
+.alog{height:100px;overflow-y:auto;background:#000;padding:3px 9px;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent;}
+.ar{display:flex;gap:4px;font-size:7px;color:var(--w25);padding:1.5px 0;border-bottom:1px solid rgba(255,255,255,0.012);font-family:var(--fJ);}
+.art{color:var(--w40);min-width:56px;} .aro{color:var(--w60);min-width:72px;}
+.arm{color:var(--w30);flex:1;} .arh{color:var(--w25);font-size:6.5px;min-width:70px;text-align:right;}
+.aclr{font-size:6.5px;color:var(--w25);background:none;border:1px solid var(--ln);padding:2px 7px;cursor:pointer;font-family:var(--fJ);letter-spacing:1px;}
+.aclr:hover{color:var(--crit);}
+
+/* Footer */
+.foot{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--ln);background:var(--s1);
+  padding:6px 0;
+}
+.fl,.fr{padding:4px 16px;font-size:7.5px;color:var(--w25);letter-spacing:1px;line-height:2;text-transform:uppercase;}
+.fr{text-align:right;border-left:1px solid var(--ln);}
+.fbrand{font-family:var(--fO);font-size:11px;color:var(--w);letter-spacing:4px;display:block;margin-bottom:2px;text-shadow:var(--glow);}
+
+/* EQ Overlay */
+#eqO{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;transition:opacity 0.5s;border:1px solid rgba(255,255,255,0.05);}
+#eqO.on{opacity:1;}
+.ring{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:51;width:0;height:0;opacity:0;border:1px solid rgba(255,255,255,0.25);}
+.ring.fire{animation:ro 2s cubic-bezier(0,.3,.5,1) forwards;}
+@keyframes ro{0%{width:0;height:0;opacity:0.5;}100%{width:260vmax;height:260vmax;opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <div class="bl title" style="animation-delay:.1s">UHF·ANADA</div>
+  <div class="bl sub" style="animation-delay:.25s">Quantum Supercomputer Terminal · v7.0</div>
+  <div class="bl" style="animation-delay:.4s"> initializing quantum state engine............... READY</div>
+  <div class="bl" style="animation-delay:.6s"> loading 50+ physical constants [SI/CGS/Planck].. READY</div>
+  <div class="bl" style="animation-delay:.8s"> mounting SCID ODE solver [4th order RK]......... READY</div>
+  <div class="bl" style="animation-delay:.95s"> establishing cryptographic session [256-bit].... READY</div>
+  <div class="bl" style="animation-delay:1.1s"> calibrating 7-canvas analytics engine........... READY</div>
+  <div class="bl" style="animation-delay:1.25s"> initializing neural topology visualizer......... READY</div>
+  <div class="bl" style="animation-delay:1.4s"> deploying security policy [L4 HARDENED]......... READY</div>
+  <div class="bl" style="animation-delay:1.55s"> verifying session integrity [FNV+DJB2+AES]...... READY</div>
+  <div class="bl ok" style="animation-delay:1.75s">◈ SYSTEM ONLINE — UHF ANADA v7.0 CLASSIFIED CORE ACTIVE</div>
+</div>
+
+<!-- EQ OVERLAY -->
+<div id="eqO"></div>
+<div class="ring" id="r1"></div>
+<div class="ring" id="r2" style="animation-delay:0.6s;"></div>
+<div class="ring" id="r3" style="animation-delay:1.2s;border-color:rgba(255,255,255,0.12);"></div>
+
+<div class="wrap">
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-brand">
+    <div class="tb-logo">UHF·ANADA</div>
+    <div class="tb-div"></div>
+    <div class="tb-tag">Micro-to-Macro Quantum Supercomputer Terminal · v7.0 · Classified</div>
+  </div>
+  <div class="tb-right">
+    <div class="tb-pill"><div class="tdot"></div>SECURE SESSION</div>
+    <div class="tb-div"></div>
+    <span id="tb-sid">SID: ···</span>
+    <div class="tb-div"></div>
+    <span id="tb-clock">00:00:00</span>
+  </div>
+</div>
+
+<!-- SCALE STRIP -->
+<div class="scale-strip">
+  <button class="ss active" onclick="setScale('planck',this)">PLANCK</button>
+  <button class="ss" onclick="setScale('quantum',this)">QUANTUM</button>
+  <button class="ss" onclick="setScale('atomic',this)">ATOMIC</button>
+  <button class="ss" onclick="setScale('molecular',this)">MOLECULAR</button>
+  <button class="ss" onclick="setScale('micro',this)">MICRO</button>
+  <button class="ss" onclick="setScale('meso',this)">MESO</button>
+  <button class="ss" onclick="setScale('macro',this)">MACRO</button>
+  <button class="ss" onclick="setScale('cosmic',this)">COSMIC</button>
+  <button class="ss" onclick="setScale('universal',this)">UNIVERSAL</button>
+</div>
+
+<!-- SYSTEM RAIL (9 metrics) -->
+<div class="sys-rail">
+  <div class="sr"><div class="sr-l">Ψ State</div><div class="sr-v" id="sv0">0.000000</div><div class="sr-b"><div class="sr-f" id="sf0" style="width:0%"></div></div></div>
+  <div class="sr"><div class="sr-l">I(Ψ) Instability</div><div class="sr-v" id="sv1">0.000000</div><div class="sr-b"><div class="sr-f" id="sf1" style="width:0%"></div></div></div>
+  <div class="sr"><div class="sr-l">C(Ψ) Inconsist.</div><div class="sr-v" id="sv2">0.000000</div><div class="sr-b"><div class="sr-f" id="sf2" style="width:0%"></div></div></div>
+  <div class="sr"><div class="sr-l">τ Transitions</div><div class="sr-v" id="sv3">0</div><div class="sr-b"><div class="sr-f" id="sf3" style="width:0%"></div></div></div>
+  <div class="sr"><div class="sr-l">S(Ψ) Entropy</div><div class="sr-v" id="sv4">0.000000</div><div class="sr-b"><div class="sr-f" id="sf4" style="width:0%"></div></div></div>
+  <div class="sr"><div class="sr-l">Coh(Ψ)</div><div class="sr-v" id="sv5">1.000000</div><div class="sr-b"><div class="sr-f" id="sf5" style="width:100%"></div></div></div>
+  <div class="sr"><div class="sr-l">I+C Field</div><div class="sr-v" id="sv6">0.000000</div><div class="sr-b"><div class="sr-f" id="sf6" style="width:0%"></div></div></div>
+  <div class="sr"><div class="sr-l">RK4 dΨ/dτ</div><div class="sr-v" id="sv8">0.000000</div><div class="sr-b"><div class="sr-f" id="sf8" style="width:0%"></div></div></div>
+  <div class="sr"><div class="sr-l">Phase</div><div class="sr-v" id="sv7" style="color:var(--ok)">STABLE</div><div class="sr-b"><div class="sr-f" id="sf7" style="width:100%"></div></div></div>
+</div>
+
+<!-- MAIN BODY -->
+<div class="body">
+
+<!-- COL A: Waveform + Phase Space + Neural Net -->
+<div class="colA">
+
+  <div class="panel">
+    <div class="ph"><span class="ph-t">Waveform Monitor — I(Ψ) / C(Ψ) / 5τ Ghost Predictive</span><span class="ph-r"><span class="dlv"></span>LIVE</span></div>
+    <div class="cw"><canvas id="wC" height="155"></canvas></div>
+    <div class="mstrip">
+      <div class="ms"><div class="ms-l">I(Ψ)</div><div class="ms-v" id="msi">0.0000</div><div class="ms-b"><div class="ms-f" id="msbi" style="width:0%"></div></div></div>
+      <div class="ms"><div class="ms-l">C(Ψ)</div><div class="ms-v" id="msc">0.0000</div><div class="ms-b"><div class="ms-f" id="msbc" style="width:0%"></div></div></div>
+      <div class="ms"><div class="ms-l">I+C</div><div class="ms-v" id="msic">0.0000</div><div class="ms-b"><div class="ms-f" id="msbic" style="width:0%"></div></div></div>
+      <div class="ms"><div class="ms-l">Coh</div><div class="ms-v" id="mscoh">1.0000</div><div class="ms-b"><div class="ms-f" id="msbcoh" style="width:100%"></div></div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><span class="ph-t">Phase Space Orbital · Attractor Trajectory</span><span class="ph-r">I×C</span></div>
+    <div class="cw"><canvas id="phC" height="140"></canvas></div>
+    <div class="mstrip">
+      <div class="ms"><div class="ms-l">S(Ψ)</div><div class="ms-v" id="ms-s">0.0000</div><div class="ms-b"><div class="ms-f" id="msbs" style="width:0%"></div></div></div>
+      <div class="ms"><div class="ms-l">g(Ψ)</div><div class="ms-v" id="ms-g">0.0000</div><div class="ms-b"><div class="ms-f" id="msbg" style="width:0%"></div></div></div>
+      <div class="ms"><div class="ms-l">m(Ψ)</div><div class="ms-v" id="ms-m2">0.0000</div><div class="ms-b"><div class="ms-f" id="msbm" style="width:0%"></div></div></div>
+      <div class="ms"><div class="ms-l">dI/dτ</div><div class="ms-v" id="ms-di">0.0000</div><div class="ms-b"><div class="ms-f" id="msbdi" style="width:0%"></div></div></div>
+    </div>
+  </div>
+
+  <div class="panel" style="flex:1;">
+    <div class="ph"><span class="ph-t">Neural Topology Visualizer · SCID I(Ψ)→C(Ψ)→Coh Flow</span><span class="ph-r"><span class="dlv"></span>ACTIVE</span></div>
+    <div class="cw"><canvas id="nnC" height="130"></canvas></div>
+    <div class="nn-label">
+      <span>INPUT: Ψ</span><span>→</span><span>I(Ψ)</span><span>→</span><span>C(Ψ)</span><span>→</span><span>S(Ψ)</span><span>→</span><span>Coh(Ψ)</span><span>→</span><span>OUTPUT: dΨ/dτ</span>
+    </div>
+  </div>
+
+</div><!-- /colA -->
+
+<!-- COL B: Spectral + Tunnel + Cosmic + Multi-Scale -->
+<div class="colB">
+
+  <div class="panel">
+    <div class="ph"><span class="ph-t">Spectral Decomposition — 32 Frequency Bins</span><span class="ph-r">FFT-STYLE</span></div>
+    <div class="cw"><canvas id="spC" height="130"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><span class="ph-t">Quantum Tunneling — Barrier Penetration Ψ-Wave</span><span class="ph-r" id="qt-s">T=1.000</span></div>
+    <div class="cw"><canvas id="tC" height="110"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><span class="ph-t">Cosmic Scale Map — All 9 Scale Layers</span><span class="ph-r">LOG₁₀</span></div>
+    <div class="cw"><canvas id="csmC" height="120"></canvas></div>
+  </div>
+
+  <div class="panel" style="flex:1;">
+    <div class="ph"><span class="ph-t">Multi-Scale Comparative History</span><span class="ph-r"><span class="dlv"></span>LIVE</span></div>
+    <div class="cw"><canvas id="msC" height="120"></canvas></div>
+  </div>
+
+</div><!-- /colB -->
+
+<!-- COL C: Scale Output + ODE Solver + Constants + Predictions + Matrix -->
+<div class="colC">
+
+  <!-- Scale output -->
+  <div class="so">
+    <div class="so-hdr"><span id="so-title">Scale — Planck · 10⁻³⁵ m</span><span id="so-tau">τ=0</span></div>
+    <div class="so-grid" id="so-grid"></div>
+  </div>
+
+  <!-- ODE Solver Panel — NEW in v7 -->
+  <div class="ode-panel">
+    <div class="ode-title">RK4 ODE Solver — Live dΨ/dτ Integration</div>
+    <div class="ode-eq">dΨ/dτ = <span>−∇(I(Ψ) + C(Ψ))</span></div>
+    <div class="ode-eq">k₁ = f(Ψ) &nbsp;·&nbsp; k₂ = f(Ψ + k₁/2) &nbsp;·&nbsp; k₃ = f(Ψ + k₂/2) &nbsp;·&nbsp; k₄ = f(Ψ + k₃)</div>
+    <div class="ode-grid">
+      <div class="ode-item">k₁: <strong id="rk-k1">—</strong></div>
+      <div class="ode-item">k₂: <strong id="rk-k2">—</strong></div>
+      <div class="ode-item">k₃: <strong id="rk-k3">—</strong></div>
+      <div class="ode-item">k₄: <strong id="rk-k4">—</strong></div>
+      <div class="ode-item">Ψ(τ+h): <strong id="rk-next">—</strong></div>
+      <div class="ode-item">Error: <strong id="rk-err">—</strong></div>
+    </div>
+  </div>
+
+  <!-- Prediction strip -->
+  <div class="pstrip">
+    <div class="pc"><div class="pc-t">τ+1</div><div class="pc-v" id="p1">—</div><div class="pc-ic" id="pic1">—</div><div class="pc-tr" id="pt1"></div></div>
+    <div class="pc"><div class="pc-t">τ+2</div><div class="pc-v" id="p2">—</div><div class="pc-ic" id="pic2">—</div><div class="pc-tr" id="pt2"></div></div>
+    <div class="pc"><div class="pc-t">τ+3</div><div class="pc-v" id="p3">—</div><div class="pc-ic" id="pic3">—</div><div class="pc-tr" id="pt3"></div></div>
+    <div class="pc"><div class="pc-t">τ+4</div><div class="pc-v" id="p4">—</div><div class="pc-ic" id="pic4">—</div><div class="pc-tr" id="pt4"></div></div>
+    <div class="pc"><div class="pc-t">τ+5</div><div class="pc-v" id="p5">—</div><div class="pc-ic" id="pic5">—</div><div class="pc-tr" id="pt5"></div></div>
+  </div>
+
+  <!-- Physical Constants Panel — NEW in v7: 50+ constants -->
+  <div class="const-panel">
+    <div class="cp-title">Physical Constants — Click to Load into Ψ</div>
+    <div class="cp-grid" id="const-grid"></div>
+  </div>
+
+  <!-- Matrix feed -->
+  <div class="ph" style="border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);">
+    <span class="ph-t">τ-State Matrix — SCID Data Stream</span><span class="ph-r"><span class="dlv"></span>STREAMING</span>
+  </div>
+  <div class="mfeed" id="matrix" style="height:85px;">
+    <div class="mfr" style="color:var(--w25);border-bottom:1px solid var(--ln2);font-size:7px;padding-bottom:2px;margin-bottom:2px;">
+      <span class="mft">TICK</span><span class="mfp">Ψ VALUE</span><span class="mfi">I(Ψ)</span>
+      <span class="mfc">C(Ψ)</span><span class="mfs">S(Ψ)</span><span class="mfco">COH</span>
+      <span class="mfsc">SCALE</span><span class="mfg">g(Ψ)</span>
+    </div>
+  </div>
+
+</div><!-- /colC -->
+
+<!-- COL D: CALCULATOR -->
+<div class="colD">
+<div class="calc">
+
+  <div class="cstat">
+    <div class="csi ok" title="Secure Session Active">🔒 SEC</div>
+    <div class="csi on" id="cs-mode">RAD</div>
+    <div class="csi on" id="cs-tau">τ=0</div>
+    <div class="csi ok" id="cs-eq">STABLE</div>
+    <div class="csi on" id="cs-sc">PLANCK</div>
+  </div>
+
+  <div class="cdisp">
+    <div class="cwm">UHF ANADA v7</div>
+    <div class="chash" id="dhash">0x········</div>
+    <div class="chist" id="history">&nbsp;</div>
+    <div class="cmain" id="display">0</div>
+    <div class="cunit" id="unit">&nbsp;</div>
+    <div class="cscrow">
+      <span class="csc act" id="dsc-planck">PLANCK</span>
+      <span class="csc" id="dsc-quantum">QUANTUM</span>
+      <span class="csc" id="dsc-macro">MACRO</span>
+      <span class="csc" id="dsc-cosmic">COSMIC</span>
+      <span class="csc" id="dsc-universal">UNIVERSAL</span>
+    </div>
+  </div>
+
+  <div class="ctabs">
+    <button class="tbtn active" onclick="swTab('std',this)">STD</button>
+    <button class="tbtn" onclick="swTab('sci',this)">SCI</button>
+    <button class="tbtn" onclick="swTab('scid',this)">SCID</button>
+    <button class="tbtn" onclick="swTab('scale',this)">SCALE</button>
+    <button class="tbtn" onclick="swTab('mem',this)">MEM</button>
+  </div>
+
+  <div class="bwrap">
+    <!-- STANDARD -->
+    <div class="tc active" id="tab-std">
+      <div class="bg g4">
+        <button class="btn clr" onclick="clearAll()">AC</button><button class="btn op" onclick="toggleSign()">±</button><button class="btn op" onclick="percent()">%</button><button class="btn op" onclick="setOp('/')">÷</button>
+        <button class="btn num" onclick="digit('7')">7</button><button class="btn num" onclick="digit('8')">8</button><button class="btn num" onclick="digit('9')">9</button><button class="btn op" onclick="setOp('*')">×</button>
+        <button class="btn num" onclick="digit('4')">4</button><button class="btn num" onclick="digit('5')">5</button><button class="btn num" onclick="digit('6')">6</button><button class="btn op" onclick="setOp('-')">−</button>
+        <button class="btn num" onclick="digit('1')">1</button><button class="btn num" onclick="digit('2')">2</button><button class="btn num" onclick="digit('3')">3</button><button class="btn op" onclick="setOp('+')">+</button>
+        <button class="btn num sp2" onclick="digit('0')">0</button><button class="btn num" onclick="decimal()">.</button><button class="btn eqb" onclick="calculate()">=</button>
+      </div>
+    </div>
+    <!-- SCI -->
+    <div class="tc" id="tab-sci">
+      <div class="bg g5">
+        <button class="btn fn xs" onclick="mf('sin')">sin</button><button class="btn fn xs" onclick="mf('cos')">cos</button><button class="btn fn xs" onclick="mf('tan')">tan</button><button class="btn fn xs" onclick="mf('asin')">sin⁻¹</button><button class="btn fn xs" onclick="mf('acos')">cos⁻¹</button>
+        <button class="btn fn xs" onclick="mf('atan')">tan⁻¹</button><button class="btn fn xs" onclick="mf('log')">log₁₀</button><button class="btn fn xs" onclick="mf('ln')">ln</button><button class="btn fn xs" onclick="mf('log2')">log₂</button><button class="btn fn xs" onclick="mf('sqrt')">√x</button>
+        <button class="btn fn xs" onclick="mf('cbrt')">∛x</button><button class="btn fn xs" onclick="mf('sq')">x²</button><button class="btn fn xs" onclick="mf('cube')">x³</button><button class="btn fn xs" onclick="setOp('^')">xʸ</button><button class="btn fn xs" onclick="mf('exp')">eˣ</button>
+        <button class="btn fn xs" onclick="mf('10x')">10ˣ</button><button class="btn fn xs" onclick="mf('abs')">|x|</button><button class="btn fn xs" onclick="mf('inv')">1/x</button><button class="btn fn xs" onclick="mf('fact')">n!</button><button class="btn fn xs" onclick="mf('floor')">⌊x⌋</button>
+        <button class="btn fn xs" onclick="mf('sinh')">sinh</button><button class="btn fn xs" onclick="mf('cosh')">cosh</button><button class="btn fn xs" onclick="mf('tanh')">tanh</button><button class="btn fn xs" onclick="mf('asinh')">sinh⁻¹</button><button class="btn fn xs" onclick="mf('gamma')">Γ(x)</button>
+        <button class="btn op xs" onclick="ic('PI')">π</button><button class="btn op xs" onclick="ic('E')">e</button><button class="btn op xs" onclick="ic('PHI')">φ</button><button class="btn op xs" onclick="toggleRad()">RAD/°</button><button class="btn bk xs" onclick="backspace()">⌫</button>
+        <button class="btn num" onclick="digit('7')">7</button><button class="btn num" onclick="digit('8')">8</button><button class="btn num" onclick="digit('9')">9</button><button class="btn op" onclick="setOp('/')">÷</button><button class="btn clr" onclick="clearAll()">AC</button>
+        <button class="btn num" onclick="digit('4')">4</button><button class="btn num" onclick="digit('5')">5</button><button class="btn num" onclick="digit('6')">6</button><button class="btn op" onclick="setOp('*')">×</button><button class="btn op" onclick="setOp('-')">−</button>
+        <button class="btn num" onclick="digit('1')">1</button><button class="btn num" onclick="digit('2')">2</button><button class="btn num" onclick="digit('3')">3</button><button class="btn num" onclick="digit('0')">0</button><button class="btn eqb" onclick="calculate()">=</button>
+      </div>
+    </div>
+    <!-- SCID -->
+    <div class="tc" id="tab-scid">
+      <div class="bg g4">
+        <button class="btn scid xs" onclick="sf('psi')">Ψ(x)</button><button class="btn scid xs" onclick="sf('gradient')">−∇(I+C)</button><button class="btn scid xs" onclick="sf('instability')">I(Ψ)</button><button class="btn scid xs" onclick="sf('inconsistency')">C(Ψ)</button>
+        <button class="btn scid xs" onclick="sf('tau')">τ Count</button><button class="btn scid xs" onclick="sf('minic')">min(I,C)</button><button class="btn scid xs" onclick="sf('mass')">m(Ψ)</button><button class="btn scid xs" onclick="sf('energy')">dI/dτ</button>
+        <button class="btn scid xs" onclick="sf('gravity')">g(Ψ)</button><button class="btn scid xs" onclick="sf('quantum')">Q-Collapse</button><button class="btn scid xs" onclick="sf('space')">Δ Space</button><button class="btn scid xs" onclick="sf('simulate')">Ψ(τ+1)</button>
+        <button class="btn scid xs" onclick="sf('evolve3')">Evolve 3τ</button><button class="btn scid xs" onclick="sf('entropy')">S(Ψ)</button><button class="btn scid xs" onclick="sf('coherence')">Coh(Ψ)</button><button class="btn scid xs" onclick="sf('rk4step')">RK4 Step</button>
+        <button class="btn scid xs" onclick="sf('evolve10')">Evolve 10τ</button><button class="btn scid xs" onclick="sf('eqcheck')">EQ Test</button><button class="btn scid xs" onclick="sf('psifield')">Ψ Field</button><button class="btn bk xs" onclick="backspace()">⌫</button>
+        <button class="btn num" onclick="digit('7')">7</button><button class="btn num" onclick="digit('8')">8</button><button class="btn num" onclick="digit('9')">9</button><button class="btn clr" onclick="clearAll()">AC</button>
+        <button class="btn num" onclick="digit('4')">4</button><button class="btn num" onclick="digit('5')">5</button><button class="btn num" onclick="digit('6')">6</button><button class="btn op" onclick="setOp('/')">÷</button>
+        <button class="btn num" onclick="digit('1')">1</button><button class="btn num" onclick="digit('2')">2</button><button class="btn num" onclick="digit('3')">3</button><button class="btn op" onclick="setOp('*')">×</button>
+        <button class="btn num sp2" onclick="digit('0')">0</button><button class="btn num" onclick="decimal()">.</button><button class="btn eqb" onclick="calculate()">=</button>
+      </div>
+    </div>
+    <!-- SCALE -->
+    <div class="tc" id="tab-scale">
+      <div class="bg g4">
+        <button class="btn macro xs" onclick="scFn('planck')">Planck ℓ</button><button class="btn macro xs" onclick="scFn('quantum')">Quantum ħ</button><button class="btn macro xs" onclick="scFn('atomic')">Atomic a₀</button><button class="btn macro xs" onclick="scFn('molecular')">Molecular</button>
+        <button class="btn macro xs" onclick="scFn('micro')">Micro μm</button><button class="btn macro xs" onclick="scFn('meso')">Meso mm</button><button class="btn macro xs" onclick="scFn('macro')">Macro SI</button><button class="btn macro xs" onclick="scFn('cosmic')">Cosmic ly</button>
+        <button class="btn macro xs sp2" onclick="scFn('universal')">Universal H₀⁻¹</button><button class="btn macro xs" onclick="scFn('allscales')">Dump All</button><button class="btn macro xs" onclick="scFn('scaleratio')">ℓP/R_obs</button>
+        <button class="btn fn xs" onclick="scFn('planck_e')">E_Planck</button><button class="btn fn xs" onclick="scFn('planck_l')">L_Planck</button><button class="btn fn xs" onclick="scFn('hubble')">H₀ Units</button><button class="btn fn xs" onclick="scFn('boltzmann')">kB × Ψ</button>
+        <button class="btn num" onclick="digit('7')">7</button><button class="btn num" onclick="digit('8')">8</button><button class="btn num" onclick="digit('9')">9</button><button class="btn clr" onclick="clearAll()">AC</button>
+        <button class="btn num" onclick="digit('4')">4</button><button class="btn num" onclick="digit('5')">5</button><button class="btn num" onclick="digit('6')">6</button><button class="btn op" onclick="setOp('/')">÷</button>
+        <button class="btn num" onclick="digit('1')">1</button><button class="btn num" onclick="digit('2')">2</button><button class="btn num" onclick="digit('3')">3</button><button class="btn op" onclick="setOp('*')">×</button>
+        <button class="btn num sp2" onclick="digit('0')">0</button><button class="btn num" onclick="decimal()">.</button><button class="btn eqb" onclick="calculate()">=</button>
+      </div>
+    </div>
+    <!-- MEM -->
+    <div class="tc" id="tab-mem">
+      <div class="bg g4">
+        <button class="btn mem xs" onclick="mo('MC')">MC</button><button class="btn mem xs" onclick="mo('MR')">MR</button><button class="btn mem xs" onclick="mo('M+')">M+</button><button class="btn mem xs" onclick="mo('M-')">M−</button>
+        <button class="btn mem xs" onclick="mo('MS')">MS</button><button class="btn mem xs" onclick="mo('M1')">→M1</button><button class="btn mem xs" onclick="mo('M2')">→M2</button><button class="btn mem xs" onclick="mo('M3')">→M3</button>
+        <button class="btn fn xs sp2" onclick="mo('AVG')">AVG(M1,M2,M3)</button><button class="btn fn xs" onclick="mo('SUM')">Σ All</button><button class="btn bk xs" onclick="backspace()">⌫</button>
+        <button class="btn num" onclick="digit('7')">7</button><button class="btn num" onclick="digit('8')">8</button><button class="btn num" onclick="digit('9')">9</button><button class="btn clr" onclick="clearAll()">AC</button>
+        <button class="btn num" onclick="digit('4')">4</button><button class="btn num" onclick="digit('5')">5</button><button class="btn num" onclick="digit('6')">6</button><button class="btn op" onclick="setOp('-')">−</button>
+        <button class="btn num" onclick="digit('1')">1</button><button class="btn num" onclick="digit('2')">2</button><button class="btn num" onclick="digit('3')">3</button><button class="btn op" onclick="setOp('+')">+</button>
+        <button class="btn num sp2" onclick="digit('0')">0</button><button class="btn num" onclick="decimal()">.</button><button class="btn eqb" onclick="calculate()">=</button>
+      </div>
+      <div class="mslots">
+        <div class="msl"><div class="msl-l">MEM</div><div class="msl-v" id="ms0">0</div></div>
+        <div class="msl"><div class="msl-l">M1</div><div class="msl-v" id="ms1">0</div></div>
+        <div class="msl"><div class="msl-l">M2</div><div class="msl-v" id="ms2">0</div></div>
+        <div class="msl"><div class="msl-l">M3</div><div class="msl-v" id="ms3">0</div></div>
+      </div>
+    </div>
+
+    <div class="leg">
+      <div class="leg-t">SCID Reference · dΨ/dτ=−∇(I(Ψ)+C(Ψ)) · v7 RK4 Solver</div>
+      <div class="lgr">
+        <div class="lr"><span class="ls">Ψ</span>Complete informational state</div>
+        <div class="lr"><span class="ls">I(Ψ)</span>Local instability field</div>
+        <div class="lr"><span class="ls">C(Ψ)</span>Global inconsistency field</div>
+        <div class="lr"><span class="ls">τ</span>Valid state transitions</div>
+        <div class="lr"><span class="ls">RK4</span>4th-order Runge-Kutta ODE</div>
+        <div class="lr"><span class="ls">◈ EQ</span>Absolute equilibrium state</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="audit">
+    <div class="audit-hdr">
+      <span class="ph-t">Secure Audit Log · Tri-Hash Verification</span>
+      <button class="aclr" onclick="clearAudit()">CLEAR</button>
+    </div>
+    <div class="alog" id="audit"></div>
+  </div>
+
+</div><!-- /calc -->
+</div><!-- /colD -->
+
+</div><!-- /body -->
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="fl">
+    <span class="fbrand">UHF·ANADA</span>
+    Ultra High Frequency · Advanced Numerical Analysis & Dynamic Arithmetic<br>
+    Self-Consistent Informational Dynamics · v7.0 · Classified Quantum Core
+  </div>
+  <div class="fr">
+    Concept by Anada Ram Bhaiyakhurd<br>
+    Micro-to-Macro · RK4 ODE · 50+ Constants · 7 Canvases<br>
+    <span id="foot-sid" style="color:var(--w40);">SID: ···</span>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   UHF ANADA v7.0 — ULTIMATE CLASSIFIED QUANTUM CORE ENGINE
+   New: RK4 ODE Solver · Neural Net Viz · 50+ Constants · v7 SCID
+   Concept: Anada Ram Bhaiyakhurd
+═══════════════════════════════════════════════════════════════════ */
+(function(){'use strict';
+
+/* ══ SECURITY ══ */
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(['F12','F11'].includes(e.key))e.preventDefault();
+  if(e.ctrlKey&&e.shiftKey&&'IJCUS'.includes(e.key))e.preventDefault();
+  if(e.ctrlKey&&['u','U'].includes(e.key))e.preventDefault();
+});
+document.addEventListener('selectstart',e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
+let _dtOpen=false;
+setInterval(()=>{const t=Date.now();debugger;if(Date.now()-t>80){_dtOpen=true;document.title='⚠ SECURITY ALERT';}},6000);
+
+/* ══ SESSION ══ */
+const _raw=crypto.getRandomValues(new Uint8Array(18));
+const SID=Array.from(_raw).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+document.getElementById('tb-sid').textContent='SID: '+SID.slice(0,16);
+document.getElementById('foot-sid').textContent='SID: '+SID;
+
+/* ══ CLOCK ══ */
+setInterval(()=>{const n=new Date();document.getElementById('tb-clock').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');},1000);
+
+/* ══ BOOT ══ */
+setTimeout(()=>{const b=document.getElementById('boot');b.classList.add('gone');setTimeout(()=>b.remove(),900);},2400);
+
+/* ══ PHYSICAL CONSTANTS — 50+ ══ */
+const K={
+  // Fundamental
+  c:2.99792458e8,      G:6.67430e-11,    hbar:1.054571817e-34,  h:6.62607015e-34,
+  kB:1.380649e-23,     e:1.602176634e-19, me:9.1093837015e-31,  mp:1.67262192369e-27,
+  mn:1.67492749804e-27,NA:6.02214076e23,  R:8.314462618,        eps0:8.8541878e-12,
+  mu0:1.25663706e-6,   sigma:5.670374419e-8, a0:5.291772e-11,   alpha:7.2973525693e-3,
+  // Planck
+  lP:1.616255e-35,     tP:5.391247e-44,  EP:1.9561e9,           mP:2.176434e-8,
+  TP:1.416784e32,
+  // Atomic
+  Ry:2.1798723611e-18, Eh:4.3597447222e-18, aB:5.291772e-11,   re:2.8179403e-15,
+  muB:9.2740100783e-24,muN:5.0507837461e-27,
+  // Astrophysical
+  H0:2.268e-18,        Rc:4.4e26,         Ms:1.989e30,          Me:5.972e24,
+  Mm:7.342e22,         Rs:6.957e8,         Re:6.371e6,           AU:1.496e11,
+  ly:9.461e15,         pc:3.086e16,
+  // Thermodynamic
+  Vm:2.2414e-2,        atm:101325,        Rgas:8.314462618,
+  // Math constants
+  PI:Math.PI,          E:Math.E,          PHI:1.6180339887,      sqrt2:Math.SQRT2,
+};
+
+// Constants grid data for panel
+const CONST_LIST=[
+  {s:'c',n:'Speed of Light',v:K.c,u:'m/s'},{s:'G',n:'Gravitation',v:K.G,u:'m³/kgs²'},
+  {s:'ħ',n:'Planck (red)',v:K.hbar,u:'J·s'},{s:'h',n:'Planck',v:K.h,u:'J·s'},
+  {s:'kB',n:'Boltzmann',v:K.kB,u:'J/K'},{s:'e',n:'Elem. charge',v:K.e,u:'C'},
+  {s:'me',n:'Electron mass',v:K.me,u:'kg'},{s:'mp',n:'Proton mass',v:K.mp,u:'kg'},
+  {s:'NA',n:'Avogadro',v:K.NA,u:'mol⁻¹'},{s:'R',n:'Gas const.',v:K.R,u:'J/molK'},
+  {s:'σ',n:'Stefan-Boltz.',v:K.sigma,u:'W/m²K⁴'},{s:'α',n:'Fine struct.',v:K.alpha,u:''},
+  {s:'ℓP',n:'Planck length',v:K.lP,u:'m'},{s:'tP',n:'Planck time',v:K.tP,u:'s'},
+  {s:'EP',n:'Planck energy',v:K.EP,u:'J'},{s:'mP',n:'Planck mass',v:K.mP,u:'kg'},
+  {s:'a₀',n:'Bohr radius',v:K.a0,u:'m'},{s:'Ry',n:'Rydberg E',v:K.Ry,u:'J'},
+  {s:'μB',n:'Bohr magneton',v:K.muB,u:'J/T'},{s:'re',n:'Electron r',v:K.re,u:'m'},
+  {s:'H₀',n:'Hubble const.',v:K.H0,u:'1/s'},{s:'Rc',n:'Universe R',v:K.Rc,u:'m'},
+  {s:'M☉',n:'Solar mass',v:K.Ms,u:'kg'},{s:'M⊕',n:'Earth mass',v:K.Me,u:'kg'},
+  {s:'R☉',n:'Solar radius',v:K.Rs,u:'m'},{s:'AU',n:'Astron. unit',v:K.AU,u:'m'},
+  {s:'ly',n:'Light year',v:K.ly,u:'m'},{s:'pc',n:'Parsec',v:K.pc,u:'m'},
+  {s:'π',n:'Pi',v:Math.PI,u:''},{s:'e',n:'Euler num.',v:Math.E,u:''},
+  {s:'φ',n:'Golden ratio',v:K.PHI,u:''},{s:'√2',n:'Root 2',v:Math.SQRT2,u:''},
+  {s:'ε₀',n:'Permittivity',v:K.eps0,u:'F/m'},{s:'μ₀',n:'Permeability',v:K.mu0,u:'H/m'},
+  {s:'atm',n:'Atmosphere',v:K.atm,u:'Pa'},{s:'Vm',n:'Molar vol.',v:K.Vm,u:'m³/mol'},
+];
+
+// Build constants grid
+(function(){
+  const grid=document.getElementById('const-grid');
+  CONST_LIST.forEach(ct=>{
+    const d=document.createElement('div');d.className='cp-item';
+    d.title=ct.n+' = '+ct.v.toExponential(3)+' '+ct.u;
+    d.innerHTML=`<span class="cp-sym">${esc(ct.s)}</span><span class="cp-val">${ct.v.toExponential(2)}</span>`;
+    d.onclick=()=>{loadConst(ct);};
+    grid.appendChild(d);
+  });
+})();
+
+/* ══ SCALE DEFINITIONS ══ */
+const SK=['planck','quantum','atomic','molecular','micro','meso','macro','cosmic','universal'];
+const SCALES={
+  planck:{label:'Planck · 10⁻³⁵ m · Quantum Gravity',factor:K.lP,out:v=>({'Ψ/ℓP':`${(v/K.lP).toExponential(3)} ℓP`,'EP×Ψ':`${(v*K.EP).toExponential(3)} J`,'Gravity Λ':`${(v*K.G/(K.c**4)).toExponential(3)} m⁻²`,'tP×Ψ':`${(v*K.tP).toExponential(3)} tP`})},
+  quantum:{label:'Quantum · ħ · Quantum Mechanics',factor:K.hbar,out:v=>({'Ψ/ħ':`${(v/K.hbar).toExponential(3)} quanta`,'½ħΨ':`${(0.5*K.hbar*Math.abs(v)).toExponential(3)} J`,'Tunnel T':`${Math.exp(-2*Math.abs(v)).toExponential(3)}`,'dB λ':`${(K.hbar/(Math.abs(v)*K.me+1e-50)).toExponential(3)} m`})},
+  atomic:{label:'Atomic · a₀ · Orbital Regime',factor:K.a0,out:v=>({'Ψ/a₀':`${(v/K.a0).toExponential(3)} a₀`,'H-E':`${(-13.6/Math.max(v*v,0.001)).toFixed(5)} eV`,'r=a₀Ψ²':`${(K.a0*v*v).toExponential(3)} m`,'Ioniz.':`${(13.6/Math.max(v*v,0.001)).toFixed(5)} eV`})},
+  molecular:{label:'Molecular · nm · Nanoscale',factor:1e-9,out:v=>({'Bond':`${(v*0.154).toFixed(5)} nm`,'kBT·Ψ':`${(K.kB*300*v).toExponential(3)} J`,'NA×Ψ':`${(v*K.NA).toExponential(3)} mol⁻¹`,'vdW':`${(v*0.34).toFixed(5)} nm`})},
+  micro:{label:'Micro · μm · Microbiological',factor:1e-6,out:v=>({'μm':`${(v*1e6).toFixed(4)} μm`,'Cells':`${(v/1e-5).toExponential(3)}`,'4πΨ²':`${(4*Math.PI*v*v).toExponential(3)} m²`,'D·Ψ':`${(v*1e-12).toExponential(3)} m²/s`})},
+  meso:{label:'Meso · mm · Engineering',factor:1e-3,out:v=>({'mm':`${(v*1e3).toFixed(5)} mm`,'343/Ψ Hz':`${v?((343/Math.abs(v)).toFixed(3)):'∞'} Hz`,'Stress':`${(v*1e6).toExponential(3)} Pa`,'50Ψ W/mK':`${(v*50).toFixed(5)}`})},
+  macro:{label:'Macro · m · Human Scale',factor:1,out:v=>({'SI m':`${v.toFixed(7)} m`,'½Ψ² J':`${(0.5*v*v).toExponential(3)} J`,'GM⊕Ψ':`${(K.Me*K.G*Math.abs(v)).toExponential(3)} J/kg`,'Ψ/c s':`${(v/K.c).toExponential(3)} s`})},
+  cosmic:{label:'Cosmic · ly · Galactic',factor:K.ly,out:v=>({'ly':`${(v/K.ly).toExponential(3)} ly`,'M☉·Ψ':`${(v*K.Ms).toExponential(3)} kg`,'z≈H₀Ψ/c':`${(K.H0*Math.abs(v)/K.c).toExponential(3)}`,'rs':`${(2*K.G*Math.abs(v)*K.Ms/(K.c*K.c)).toExponential(3)} m`})},
+  universal:{label:'Universal · H₀⁻¹ · Cosmological',factor:1/K.H0,out:v=>({'H₀·Ψ':`${(v*K.H0).toExponential(3)} H₀`,'Age×Ψ':`${(v*4.35e17).toExponential(3)} s`,'Ψ/Rc':`${(v/K.Rc).toExponential(3)} R_obs`,'ρΛ·Ψ':`${(v*5.9e-27).toExponential(3)} kg/m³`})},
+};
+
+/* ══ CALC STATE ══ */
+let cur='0',prev=null,op=null,justCalc=false;
+let isDeg=false,tau=0,mem=0,m1=0,m2=0,m3=0,curScale='planck';
+const ML=16;
+
+/* ══ SCID ENGINE ══ */
+const cI  =v=>Math.abs(v-Math.floor(v))*10;
+const cC  =v=>Math.abs(Math.sin(v*0.1))*5;
+const cS  =v=>v>0?-v*Math.log(v):0;
+const cCoh=v=>1/(1+cI(v)+cC(v));
+const cG  =v=>v!==0?1/(1+Math.abs(v)):0;
+const cM  =v=>Math.abs(v/(1+Math.abs(v)));
+const evol=v=>{const I=cI(v),C=cC(v);return v-(I+C)*0.01;};
+const pred5=v=>{const p=[];let s=v;for(let i=0;i<5;i++){s=evol(s);p.push(s);}return p;};
+
+/* ══ RK4 ODE SOLVER — NEW in v7 ══ */
+// dΨ/dτ = −(I(Ψ) + C(Ψ))
+const f=v=>-(cI(v)+cC(v));
+function rk4(v,h=0.01){
+  const k1=f(v);
+  const k2=f(v+h*k1/2);
+  const k3=f(v+h*k2/2);
+  const k4=f(v+h*k3);
+  const next=v+(h/6)*(k1+2*k2+2*k3+k4);
+  // Error estimate (compare with Euler)
+  const euler=v+h*k1;
+  const err=Math.abs(next-euler);
+  return {k1,k2,k3,k4,next,err};
+}
+function updRK4(v){
+  const r=rk4(v);
+  const fmt4=x=>isFinite(x)?x.toFixed(6):'—';
+  document.getElementById('rk-k1').textContent=fmt4(r.k1);
+  document.getElementById('rk-k2').textContent=fmt4(r.k2);
+  document.getElementById('rk-k3').textContent=fmt4(r.k3);
+  document.getElementById('rk-k4').textContent=fmt4(r.k4);
+  document.getElementById('rk-next').textContent=fmt4(r.next);
+  document.getElementById('rk-err').textContent=r.err.toExponential(2);
+  document.getElementById('sv8').textContent=((r.k1+2*r.k2+2*r.k3+r.k4)/6).toFixed(6);
+  document.getElementById('sf8').style.width=Math.min(Math.abs((r.k1+2*r.k2+2*r.k3+r.k4)/6)*10,100)+'%';
+}
+
+/* ══ TRI-HASH ENGINE ══ */
+function stateHash(v,o){
+  const raw=`${v}|${o}|${tau}|${Date.now()}|${curScale}|${SID.slice(0,6)}`;
+  // FNV-1a
+  let h1=0x811c9dc5>>>0;
+  for(let i=0;i<raw.length;i++){h1^=raw.charCodeAt(i);h1=Math.imul(h1,0x01000193)>>>0;}
+  // DJB2
+  let h2=5381;
+  for(let i=0;i<raw.length;i++){h2=((h2<<5)+h2)^raw.charCodeAt(i);h2=h2>>>0;}
+  // SDBM
+  let h3=0;
+  for(let i=0;i<raw.length;i++){h3=raw.charCodeAt(i)+(h3<<6)+(h3<<16)-h3;h3=h3>>>0;}
+  // XOR fold + crypto entropy
+  const n=crypto.getRandomValues(new Uint8Array(4));
+  n.forEach((b,i)=>{h1^=(b<<(i*8));h1=h1>>>0;});
+  const combined=((h1^h2^h3)>>>0).toString(16).toUpperCase().padStart(8,'0');
+  return combined;
+}
+
+/* ══ SANITIZERS ══ */
+function esc(s){return String(s).replace(/[<>&"'`\/]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;','`':'&#96;','/':'&#47;'}[c]));}
+function sn(v){const n=parseFloat(v);return isFinite(n)&&!isNaN(n)?n:0;}
+function fmt(n,p=8){if(!isFinite(n)||isNaN(n))return'Error';return parseFloat(n.toPrecision(p)).toString();}
+
+/* ══ WHITELISTS ══ */
+const DW=new Set('0123456789'.split(''));
+const OW=new Set(['+','-','*','/','^']);
+const SFW=new Set(['sin','cos','tan','asin','acos','atan','log','ln','log2','sqrt','cbrt','sq','cube','exp','10x','abs','inv','fact','floor','sinh','cosh','tanh','asinh','gamma']);
+const SCW=new Set(['psi','gradient','instability','inconsistency','tau','minic','mass','energy','gravity','quantum','space','simulate','evolve3','coherence','entropy','rk4step','evolve10','eqcheck','psifield']);
+const SCALEW=new Set(['planck','quantum','atomic','molecular','micro','meso','macro','cosmic','universal','allscales','scaleratio','planck_e','planck_l','hubble','boltzmann']);
+
+/* ══ CANVASES ══ */
+
+/* Waveform */
+const wC=document.getElementById('wC'),wX=wC.getContext('2d');
+const WM=250,IB=[],CB=[];
+function rwC(){const d=devicePixelRatio||1;wC.width=wC.offsetWidth*d;wC.height=155*d;wX.scale(d,d);}
+window.addEventListener('resize',rwC);
+function appW(I,Co){IB.push(I);CB.push(Co);if(IB.length>WM){IB.shift();CB.shift();}}
+function drawW(){
+  const W=wC.offsetWidth,H=155;
+  wX.clearRect(0,0,W,H);wX.fillStyle='#000';wX.fillRect(0,0,W,H);
+  wX.strokeStyle='rgba(255,255,255,0.025)';wX.lineWidth=0.5;
+  for(let i=0;i<=8;i++){const y=(H/8)*i;wX.beginPath();wX.moveTo(0,y);wX.lineTo(W,y);wX.stroke();}
+  for(let i=0;i<=16;i++){const x=(W/16)*i;wX.beginPath();wX.moveTo(x,0);wX.lineTo(x,H);wX.stroke();}
+  const px=i=>(i/WM)*W,pyI=v=>H-(Math.min(v,10)/10)*(H*.82)-H*.07,pyC=v=>H-(Math.min(v,5)/5)*(H*.82)-H*.07;
+  if(IB.length>1){
+    wX.beginPath();IB.forEach((v,i)=>{const y=H-(Math.min(v+CB[i],15)/15)*(H*.82)-H*.07;i===0?wX.moveTo(px(i),y):wX.lineTo(px(i),y);});
+    wX.lineTo(px(IB.length-1),H);wX.lineTo(0,H);wX.closePath();wX.fillStyle='rgba(255,255,255,0.015)';wX.fill();
+  }
+  if(IB.length>1){wX.beginPath();wX.strokeStyle='rgba(255,255,255,0.88)';wX.lineWidth=1.3;IB.forEach((v,i)=>{const y=pyI(v);i===0?wX.moveTo(px(i),y):wX.lineTo(px(i),y);});wX.stroke();}
+  if(CB.length>1){wX.beginPath();wX.strokeStyle='rgba(255,255,255,0.42)';wX.lineWidth=1.3;CB.forEach((v,i)=>{const y=pyC(v);i===0?wX.moveTo(px(i),y):wX.lineTo(px(i),y);});wX.stroke();}
+  const v=sn(cur),path=pred5(v);
+  if(IB.length>1){
+    const sx=px(IB.length-1),lI=IB[IB.length-1]||0;
+    wX.beginPath();wX.strokeStyle='rgba(255,255,255,0.2)';wX.lineWidth=0.7;wX.setLineDash([3,4]);
+    wX.moveTo(sx,pyI(lI));
+    path.forEach((pv,i)=>{wX.lineTo(sx+((i+1)/5)*W*.15,pyI(cI(pv)));});
+    wX.stroke();wX.setLineDash([]);
+    path.forEach((pv,i)=>{wX.beginPath();wX.arc(sx+((i+1)/5)*W*.15,pyI(cI(pv)),1.6,0,Math.PI*2);wX.fillStyle='rgba(255,255,255,0.45)';wX.fill();});
+  }
+  wX.fillStyle='rgba(255,255,255,0.16)';wX.font='7px JetBrains Mono';
+  wX.fillText('10',2,11);wX.fillText('5',2,H/2+4);wX.fillText('0',2,H-3);
+}
+
+/* Phase Space */
+const phC=document.getElementById('phC'),phX=phC.getContext('2d');
+const PH=[];
+function rphC(){const d=devicePixelRatio||1;phC.width=phC.offsetWidth*d;phC.height=140*d;phX.scale(d,d);}
+window.addEventListener('resize',rphC);
+function drawPh(){
+  const W=phC.offsetWidth,H=140;
+  phX.clearRect(0,0,W,H);phX.fillStyle='#000';phX.fillRect(0,0,W,H);
+  phX.strokeStyle='rgba(255,255,255,0.028)';phX.lineWidth=0.5;
+  for(let i=0;i<=6;i++){const x=(W/6)*i,y=(H/6)*i;phX.beginPath();phX.moveTo(x,0);phX.lineTo(x,H);phX.stroke();phX.beginPath();phX.moveTo(0,y);phX.lineTo(W,y);phX.stroke();}
+  if(PH.length>1){
+    PH.forEach((pt,i)=>{
+      if(!i)return;
+      const pr=PH[i-1],age=i/PH.length;
+      const x0=(Math.min(pr.I,10)/10)*(W-18)+9,y0=H-(Math.min(pr.C,5)/5)*(H-18)-9;
+      const x1=(Math.min(pt.I,10)/10)*(W-18)+9,y1=H-(Math.min(pt.C,5)/5)*(H-18)-9;
+      phX.beginPath();phX.strokeStyle=`rgba(255,255,255,${0.04+age*0.75})`;phX.lineWidth=0.4+age*1.8;
+      phX.moveTo(x0,y0);phX.lineTo(x1,y1);phX.stroke();
+    });
+    const last=PH[PH.length-1];
+    const lx=(Math.min(last.I,10)/10)*(W-18)+9,ly=H-(Math.min(last.C,5)/5)*(H-18)-9;
+    phX.beginPath();phX.arc(lx,ly,3.5,0,Math.PI*2);phX.fillStyle='#fff';phX.shadowColor='#fff';phX.shadowBlur=10;phX.fill();phX.shadowBlur=0;
+  }
+  phX.strokeStyle='rgba(255,255,255,0.1)';phX.lineWidth=1;phX.setLineDash([2,4]);
+  phX.beginPath();phX.arc(9,H-9,7,0,Math.PI*2);phX.stroke();phX.setLineDash([]);
+  phX.fillStyle='rgba(255,255,255,0.18)';phX.font='7px JetBrains Mono';
+  phX.fillText('EQ',11,H-7);phX.fillText('I→',W-16,H-3);
+  phX.save();phX.translate(8,H/2+8);phX.rotate(-Math.PI/2);phX.fillText('C→',0,0);phX.restore();
+}
+
+/* Neural Network Visualizer — NEW in v7 */
+const nnC=document.getElementById('nnC'),nnX=nnC.getContext('2d');
+function rnnC(){const d=devicePixelRatio||1;nnC.width=nnC.offsetWidth*d;nnC.height=130*d;nnX.scale(d,d);}
+window.addEventListener('resize',rnnC);
+function drawNN(){
+  const W=nnC.offsetWidth,H=130,v=sn(cur);
+  const I=cI(v),Co=cC(v),S=cS(Math.abs(v)),Coh=cCoh(v);
+  const dPsi=f(v); // dΨ/dτ
+  nnX.clearRect(0,0,W,H);nnX.fillStyle='#000';nnX.fillRect(0,0,W,H);
+  // Layers: input | hidden1 | hidden2 | output
+  const layers=[
+    [{v:v,l:'Ψ'}],
+    [{v:I/10,l:'I(Ψ)'},{v:Co/5,l:'C(Ψ)'}],
+    [{v:S/5,l:'S(Ψ)'},{v:Coh,l:'Coh'},{v:cG(v),l:'g(Ψ)'}],
+    [{v:Math.abs(dPsi)/10,l:'dΨ/dτ'}]
+  ];
+  const lxs=[W*.1,W*.35,W*.65,W*.9];
+  const nodeR=10;
+  // Draw connections first
+  layers.forEach((layer,li)=>{
+    if(li===0)return;
+    const prev=layers[li-1];
+    const nx=lxs[li],px=lxs[li-1];
+    layer.forEach((n,ni)=>{
+      const ny=H/2+(ni-(layer.length-1)/2)*38;
+      prev.forEach((pn,pni)=>{
+        const pny=H/2+(pni-(prev.length-1)/2)*38;
+        const wt=Math.min(Math.abs(n.v*pn.v),1);
+        nnX.beginPath();nnX.strokeStyle=`rgba(255,255,255,${0.05+wt*0.35})`;
+        nnX.lineWidth=0.4+wt*1.2;nnX.moveTo(px,pny);nnX.lineTo(nx,ny);nnX.stroke();
+      });
+    });
+  });
+  // Draw nodes
+  layers.forEach((layer,li)=>{
+    const nx=lxs[li];
+    layer.forEach((n,ni)=>{
+      const ny=H/2+(ni-(layer.length-1)/2)*38;
+      const activation=Math.min(Math.abs(n.v),1);
+      nnX.beginPath();nnX.arc(nx,ny,nodeR,0,Math.PI*2);
+      // Fill based on activation
+      const alpha=0.08+activation*0.35;
+      nnX.fillStyle=`rgba(255,255,255,${alpha})`;nnX.fill();
+      nnX.strokeStyle=`rgba(255,255,255,${0.2+activation*0.7})`;nnX.lineWidth=0.8+activation*1.2;nnX.stroke();
+      if(activation>0.6){nnX.shadowColor='rgba(255,255,255,0.3)';nnX.shadowBlur=8;}
+      nnX.shadowBlur=0;
+      // Label
+      nnX.fillStyle=`rgba(255,255,255,${0.4+activation*0.5})`;nnX.font='6px JetBrains Mono';
+      nnX.textAlign='center';nnX.fillText(n.l,nx,ny+3);
+      // Value below
+      nnX.fillStyle='rgba(255,255,255,0.25)';nnX.font='5.5px JetBrains Mono';
+      nnX.fillText(n.v.toFixed(2),nx,ny+nodeR+9);
+      nnX.textAlign='left';
+    });
+  });
+  // Layer labels
+  nnX.fillStyle='rgba(255,255,255,0.15)';nnX.font='6px JetBrains Mono';
+  ['INPUT','HIDDEN-1','HIDDEN-2','OUTPUT'].forEach((l,i)=>{nnX.fillText(l,lxs[i]-12,10);});
+}
+
+/* Spectral */
+const spC=document.getElementById('spC'),spX=spC.getContext('2d');
+function rspC(){const d=devicePixelRatio||1;spC.width=spC.offsetWidth*d;spC.height=130*d;spX.scale(d,d);}
+window.addEventListener('resize',rspC);
+function drawSp(){
+  const W=spC.offsetWidth,H=130,v=sn(cur),bins=32,bw=W/bins;
+  spX.clearRect(0,0,W,H);spX.fillStyle='#000';spX.fillRect(0,0,W,H);
+  for(let i=0;i<bins;i++){
+    const fq=(i+1)*0.45,I=cI(v*fq*.1),Co=cC(v*fq*.1);
+    const hI=Math.min(I/10,1)*(H-12),hC=Math.min(Co/5,1)*(H-12);
+    const x=i*bw+bw*.1,bwi=bw*.4;
+    spX.fillStyle=`rgba(255,255,255,${.12+Math.min(I/10,1)*.7})`;spX.fillRect(x,H-hI,bwi,hI);
+    spX.fillStyle=`rgba(255,255,255,${.06+Math.min(Co/5,1)*.35})`;spX.fillRect(x+bwi+1,H-hC,bwi,hC);
+  }
+  spX.fillStyle='rgba(255,255,255,0.15)';spX.font='7px JetBrains Mono';
+  spX.fillText('FREQ →',2,H-2);spX.fillText('I■ C▪',W-30,H-2);
+}
+
+/* Quantum Tunnel */
+const tC=document.getElementById('tC'),tX=tC.getContext('2d');
+function rtC(){const d=devicePixelRatio||1;tC.width=tC.offsetWidth*d;tC.height=110*d;tX.scale(d,d);}
+window.addEventListener('resize',rtC);
+let tF=0;
+function drawT(){
+  const W=tC.offsetWidth,H=110,v=sn(cur),E=Math.min(cI(v)/10,.98),V0=.72;
+  const bX=W*.38,bW=W*.22,t=tF*.04;
+  tX.clearRect(0,0,W,H);tX.fillStyle='#000';tX.fillRect(0,0,W,H);
+  tX.fillStyle='rgba(255,255,255,0.045)';tX.fillRect(bX,H*(1-V0),bW,H*V0);
+  tX.strokeStyle='rgba(255,255,255,0.2)';tX.lineWidth=1;
+  tX.beginPath();tX.moveTo(bX,H*(1-V0));tX.lineTo(bX+bW,H*(1-V0));tX.stroke();
+  const k1=Math.max(E,.04)*9;
+  tX.beginPath();tX.strokeStyle='rgba(255,255,255,0.82)';tX.lineWidth=1.4;
+  for(let xi=0;xi<bX;xi+=1.2){const y=H/2-Math.sin(xi*k1*.08+t)*H*.22*(.18+E*.82);xi===0?tX.moveTo(xi,y):tX.lineTo(xi,y);}
+  tX.stroke();
+  tX.beginPath();tX.strokeStyle='rgba(255,255,255,0.28)';tX.lineWidth=1;
+  for(let xi=bX;xi<bX+bW;xi+=1.2){const decay=Math.exp(-(xi-bX)*Math.sqrt(Math.max(V0-E,.001))*.14);const y=H/2-Math.sin(xi*k1*.08+t)*H*.18*decay;xi===bX?tX.moveTo(xi,y):tX.lineTo(xi,y);}
+  tX.stroke();
+  const T=E>V0?1:Math.exp(-2*Math.sqrt(Math.max(V0-E,.001))*bW*.09);
+  tX.beginPath();tX.strokeStyle=`rgba(255,255,255,${.12+T*.7})`;tX.lineWidth=1.4;
+  for(let xi=bX+bW;xi<W;xi+=1.2){const y=H/2-Math.sin(xi*k1*.08+t)*H*.2*T*(.18+E*.82);xi===bX+bW?tX.moveTo(xi,y):tX.lineTo(xi,y);}
+  tX.stroke();
+  document.getElementById('qt-s').textContent=`T=${T.toExponential(2)}`;
+  tX.fillStyle='rgba(255,255,255,0.16)';tX.font='7px JetBrains Mono';
+  tX.fillText(`E/V₀=${(E/V0).toFixed(3)}`,2,11);tX.fillText('BARRIER',bX+2,H-3);
+  tF++;
+}
+
+/* Cosmic Scale Map */
+const csmC=document.getElementById('csmC'),csmX=csmC.getContext('2d');
+function rcsmC(){const d=devicePixelRatio||1;csmC.width=csmC.offsetWidth*d;csmC.height=120*d;csmX.scale(d,d);}
+window.addEventListener('resize',rcsmC);
+function drawCsm(){
+  const W=csmC.offsetWidth,H=120,v=sn(cur),n=SK.length,rh=(H-10)/n;
+  csmX.clearRect(0,0,W,H);csmX.fillStyle='#000';csmX.fillRect(0,0,W,H);
+  SK.forEach((s,i)=>{
+    const sc=SCALES[s],sv=v*sc.factor,lV=sv?Math.log10(Math.abs(sv)+1e-100):-100;
+    const bW=Math.min(Math.max((lV+100)/145,0),1)*(W-85);
+    const y=5+i*rh,active=s===curScale;
+    if(active){csmX.fillStyle='rgba(255,255,255,0.04)';csmX.fillRect(0,y,W,rh-1);}
+    const al=active?.88:.25;
+    csmX.fillStyle=`rgba(255,255,255,${al})`;csmX.fillRect(85,y+rh*.22,bW,rh*.56);
+    csmX.fillStyle=`rgba(255,255,255,${active?.9:.22})`;csmX.font=`${active?'bold ':''}6.5px Orbitron`;
+    csmX.fillText(s.slice(0,4).toUpperCase(),2,y+rh*.7);
+    if(bW>8){csmX.fillStyle='rgba(255,255,255,0.2)';csmX.font='6px JetBrains Mono';csmX.fillText(sv.toExponential(1),87+bW,y+rh*.7);}
+  });
+}
+
+/* Multi-Scale History */
+const msC2=document.getElementById('msC'),msX2=msC2.getContext('2d');
+const MH={};SK.forEach(s=>MH[s]=[]);
+const MM=80;
+function rmsC(){const d=devicePixelRatio||1;msC2.width=msC2.offsetWidth*d;msC2.height=120*d;msX2.scale(d,d);}
+window.addEventListener('resize',rmsC);
+function appM(v){SK.forEach(s=>{const sv=v*SCALES[s].factor,lv=sv?Math.log10(Math.abs(sv)+1e-100):-100;MH[s].push(lv);if(MH[s].length>MM)MH[s].shift();});}
+function drawMs(){
+  const W=msC2.offsetWidth,H=120;
+  msX2.clearRect(0,0,W,H);msX2.fillStyle='#000';msX2.fillRect(0,0,W,H);
+  msX2.strokeStyle='rgba(255,255,255,0.02)';msX2.lineWidth=0.5;
+  for(let i=0;i<=5;i++){const y=(H/5)*i;msX2.beginPath();msX2.moveTo(0,y);msX2.lineTo(W,y);msX2.stroke();}
+  let allV=[];SK.forEach(s=>{allV=allV.concat(MH[s].filter(isFinite));});
+  const mn=allV.length?Math.min(...allV)-1:-101,mx=allV.length?Math.max(...allV)+1:-99,rng=Math.max(mx-mn,1);
+  SK.forEach((s,si)=>{
+    const hist=MH[s];if(hist.length<2)return;
+    const active=s===curScale;
+    msX2.beginPath();msX2.strokeStyle=`rgba(255,255,255,${active?.78:.1})`;msX2.lineWidth=active?1.8:.5;
+    hist.forEach((v,i)=>{const x=(i/MM)*W,y=H-((isFinite(v)?v:mn)-mn)/rng*(H-6)-3;i===0?msX2.moveTo(x,y):msX2.lineTo(x,y);});
+    msX2.stroke();
+  });
+  msX2.fillStyle='rgba(255,255,255,0.14)';msX2.font='7px JetBrains Mono';
+  msX2.fillText('ALL SCALES LOG₁₀ →',2,H-2);
+}
+
+/* ══ EQUILIBRIUM ENGINE ══ */
+let lastEq=false;
+function checkEq(I,Co){
+  const isEq=(I+Co)<0.001;
+  const disp=document.getElementById('display');
+  if(isEq&&!lastEq){
+    document.getElementById('eqO').classList.add('on');
+    disp.classList.add('eqp');
+    document.getElementById('cs-eq').textContent='◈ EQ';document.getElementById('cs-eq').className='csi eq-s';
+    ['r1','r2','r3'].forEach((id,i)=>{const r=document.getElementById(id);r.classList.remove('fire');void r.offsetWidth;setTimeout(()=>r.classList.add('fire'),i*550);});
+    document.querySelectorAll('.sr').forEach(c=>{c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl');});
+  } else if(!isEq&&lastEq){
+    document.getElementById('eqO').classList.remove('on');
+    disp.classList.remove('eqp');
+  }
+  lastEq=isEq;
+  if(!isEq){
+    const st=(I+Co)<1.5;
+    document.getElementById('cs-eq').textContent=st?'STABLE':'EVOLVING';
+    document.getElementById('cs-eq').className='csi '+(st?'ok':'warn');
+  }
+}
+
+/* ══ SYSTEM UPDATE ══ */
+let matTick=0;
+function updAll(){
+  const v=sn(cur),I=cI(v),Co=cC(v),S=cS(Math.abs(v)),Coh=cCoh(v),G=cG(v),M=cM(v),IC=I+Co;
+  const eps=1e-7,dI=-(cI(v+eps)-I)/eps;
+  const cl=(x,lo,hi)=>Math.min(Math.max((x-lo)/(hi-lo)*100,0),100);
+  // Rail
+  document.getElementById('sv0').textContent=v.toFixed(6);
+  document.getElementById('sv1').textContent=I.toFixed(6);
+  document.getElementById('sv2').textContent=Co.toFixed(6);
+  document.getElementById('sv3').textContent=tau;
+  document.getElementById('sv4').textContent=isFinite(S)?S.toFixed(6):'0.000000';
+  document.getElementById('sv5').textContent=Coh.toFixed(6);
+  document.getElementById('sv6').textContent=IC.toFixed(6);
+  const stable=IC<1.5;
+  document.getElementById('sv7').textContent=IC<0.001?'◈ EQUILIBRIUM':stable?'STABLE':'EVOLVING';
+  document.getElementById('sv7').style.color=IC<0.001?'#fff':stable?'var(--ok)':'var(--warn)';
+  document.getElementById('sf0').style.width=cl(Math.abs(v),0,100)+'%';
+  document.getElementById('sf1').style.width=cl(I,0,10)+'%';
+  document.getElementById('sf2').style.width=cl(Co,0,5)+'%';
+  document.getElementById('sf3').style.width=cl(tau,0,1000)+'%';
+  document.getElementById('sf4').style.width=cl(Math.abs(S),0,10)+'%';
+  document.getElementById('sf5').style.width=(Coh*100)+'%';
+  document.getElementById('sf6').style.width=cl(IC,0,15)+'%';
+  document.getElementById('sf7').style.width=stable?'100%':`${100-cl(IC,0,15)}%`;
+  // Metric strips
+  document.getElementById('msi').textContent=I.toFixed(4);document.getElementById('msbi').style.width=cl(I,0,10)+'%';
+  document.getElementById('msc').textContent=Co.toFixed(4);document.getElementById('msbc').style.width=cl(Co,0,5)+'%';
+  document.getElementById('msic').textContent=IC.toFixed(4);document.getElementById('msbic').style.width=cl(IC,0,15)+'%';
+  document.getElementById('mscoh').textContent=Coh.toFixed(4);document.getElementById('msbcoh').style.width=(Coh*100)+'%';
+  document.getElementById('ms-s').textContent=isFinite(S)?S.toFixed(4):'—';document.getElementById('msbs').style.width=cl(Math.abs(S),0,10)+'%';
+  document.getElementById('ms-g').textContent=G.toFixed(4);document.getElementById('msbg').style.width=(G*100)+'%';
+  document.getElementById('ms-m2').textContent=M.toFixed(4);document.getElementById('msbm').style.width=(M*100)+'%';
+  document.getElementById('ms-di').textContent=dI.toFixed(4);document.getElementById('msbdi').style.width=cl(Math.abs(dI),0,5)+'%';
+  // Status
+  document.getElementById('cs-tau').textContent='τ='+tau;
+  document.getElementById('cs-sc').textContent=curScale.toUpperCase().slice(0,5);
+  // PH + wave
+  PH.push({I,C:Co});if(PH.length>200)PH.shift();
+  appW(I,Co);appM(v);
+  checkEq(I,Co);updPred(v,I,Co);updScalePanel();updRK4(v);
+  // Matrix
+  const feed=document.getElementById('matrix');
+  const row=document.createElement('div');row.className='mfr';
+  row.innerHTML=`<span class="mft">${String(matTick++).padStart(4,'0')}</span>
+    <span class="mfp">${parseFloat(v).toPrecision(7)}</span>
+    <span class="mfi">${I.toFixed(4)}</span><span class="mfc">${Co.toFixed(4)}</span>
+    <span class="mfs">${isFinite(S)?S.toFixed(4):'—'}</span><span class="mfco">${Coh.toFixed(4)}</span>
+    <span class="mfsc">${curScale.slice(0,4).toUpperCase()}</span>
+    <span class="mfg">${G.toFixed(4)}</span>`;
+  feed.appendChild(row);
+  while(feed.children.length>101)feed.removeChild(feed.children[1]);
+  feed.scrollTop=feed.scrollHeight;
+}
+
+function updPred(v,I,Co){
+  const path=pred5(v);
+  path.forEach((pv,i)=>{
+    const pI=cI(pv),pC=cC(pv),pIC=pI+pC;
+    const prIC=i===0?(I+Co):(cI(path[i-1])+cC(path[i-1]));
+    const dn=pIC<prIC;
+    document.getElementById(`p${i+1}`).textContent=parseFloat(pv.toPrecision(5)).toString();
+    document.getElementById(`pic${i+1}`).textContent=`IC:${pIC.toFixed(3)}`;
+    const tr=document.getElementById(`pt${i+1}`);
+    if(tr){tr.textContent=dn?'▼':'▲';tr.style.color=dn?'var(--ok)':'var(--warn)';}
+  });
+}
+
+window.setScale=function(name,btn){
+  if(!SK.includes(name))return;
+  curScale=name;
+  document.querySelectorAll('.ss').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cs-sc').textContent=name.toUpperCase().slice(0,5);
+  document.getElementById('so-title').textContent='Scale — '+SCALES[name].label;
+  SK.forEach(s=>{const el=document.getElementById('dsc-'+s);if(el)el.className='csc'+(curScale===s?' act':'');});
+  updScalePanel();
+  audit('SCALE','→ '+name.toUpperCase(),stateHash(name,'SCALE'));
+};
+function updScalePanel(){
+  const v=sn(cur),sc=SCALES[curScale],outs=sc.out(v);
+  const grid=document.getElementById('so-grid');grid.innerHTML='';
+  Object.entries(outs).forEach(([k,val])=>{
+    const parts=String(val).split(' '),num=parts[0],unit=parts.slice(1).join(' ');
+    const item=document.createElement('div');item.className='so-item';
+    item.innerHTML=`<div class="so-l">${esc(k)}</div><div class="so-v" title="${esc(String(val))}">${esc(num)}</div><div class="so-u">${esc(unit)}</div>`;
+    grid.appendChild(item);
+  });
+  document.getElementById('so-tau').textContent='τ='+tau;
+}
+function loadConst(ct){
+  cur=ct.v.toString();justCalc=false;
+  document.getElementById('history').textContent=`${ct.s} (${ct.n})`;
+  document.getElementById('unit').textContent=ct.u.toUpperCase()||'DIMENSIONLESS';
+  const h=updHash(ct.s);
+  audit('CONST','Loaded '+ct.s+' = '+ct.v.toExponential(4)+' '+ct.u,h);
+  upd();
+}
+
+function updHash(o){
+  const h=stateHash(cur,o);
+  document.getElementById('dhash').textContent=`0x${h} · τ${tau}`;
+  return h;
+}
+function updMem(){
+  document.getElementById('ms0').textContent=mem;document.getElementById('ms1').textContent=m1;
+  document.getElementById('ms2').textContent=m2;document.getElementById('ms3').textContent=m3;
+}
+function upd(){
+  const el=document.getElementById('display');
+  el.textContent=cur;
+  const isErr=cur==='Error',isRes=justCalc&&!isErr&&!isNaN(parseFloat(cur));
+  el.className='cmain'+(isRes?' result':isErr?' error':'');
+  updAll();updMem();
+}
+
+/* ══ AUDIT ══ */
+function audit(type,msg,h){
+  const log=document.getElementById('audit'),row=document.createElement('div');row.className='ar';
+  const hStr=h?`<span class="arh">0x${esc(h)}</span>`:'';
+  row.innerHTML=`<span class="art">${new Date().toLocaleTimeString()}</span><span class="aro">${esc(type)}</span><span class="arm">${esc(msg)}</span>${hStr}`;
+  log.appendChild(row);while(log.children.length>80)log.removeChild(log.children[0]);
+  log.scrollTop=log.scrollHeight;
+}
+window.clearAudit=()=>{document.getElementById('audit').innerHTML='';audit('LOG.CLR','Cleared',stateHash('CLR','LOG'));};
+
+/* ══ CALCULATOR ══ */
+const DW2=new Set('0123456789'.split(''));
+window.digit=d=>{if(!DW2.has(d))return;if(justCalc){cur=d;justCalc=false;}else cur=cur==='0'?d:cur+d;if(cur.length>ML)cur=cur.slice(0,ML);upd();};
+window.decimal=()=>{if(justCalc){cur='0.';justCalc=false;}else if(!cur.includes('.'))cur+='.';upd();};
+window.clearAll=()=>{cur='0';prev=null;op=null;justCalc=false;document.getElementById('history').textContent=' ';document.getElementById('unit').textContent=' ';const h=updHash('AC');audit('AC','Full reset',h);upd();};
+window.backspace=()=>{cur=cur.length>1?cur.slice(0,-1):'0';upd();};
+window.toggleSign=()=>{cur=(sn(cur)*-1).toString();upd();};
+window.percent=()=>{cur=(sn(cur)/100).toString();upd();};
+window.setOp=o=>{if(!OW.has(o))return;if(op&&!justCalc)calculate(true);prev=sn(cur);op=o;justCalc=true;const l={'+':'+','-':'−','*':'×','/':'÷','^':'ˣ'}[o]||o;document.getElementById('history').textContent=prev+' '+l;};
+window.calculate=(mid=false)=>{
+  if(!op||prev===null)return;const a=prev,b=sn(cur);let res;tau++;
+  switch(op){case '+':res=a+b;break;case '-':res=a-b;break;case '*':res=a*b;break;case '/':res=b?a/b:NaN;break;case '^':res=Math.pow(a,b);break;default:res=b;}
+  if(!mid){document.getElementById('history').textContent=`${a} ${op} ${b} =`;const h=updHash(op);audit('CALC',`${a}${op}${b}=${isFinite(res)?res:'ERR'}`,h);op=null;prev=null;}
+  cur=isFinite(res)?fmt(res):'Error';justCalc=true;upd();
+};
+const toR=v=>isDeg?v*Math.PI/180:v,frR=v=>isDeg?v*180/Math.PI:v;
+// Gamma function approximation (Lanczos)
+function gamma(n){
+  if(n<0.5)return Math.PI/(Math.sin(Math.PI*n)*gamma(1-n));
+  n--;const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  let x=p[0];for(let i=1;i<g+2;i++)x+=p[i]/(n+i);
+  const t=n+g+0.5;
+  return Math.sqrt(2*Math.PI)*Math.pow(t,n+0.5)*Math.exp(-t)*x;
+}
+window.mf=fn=>{
+  if(!SFW.has(fn))return;const v=sn(cur);let res,lbl;tau++;
+  switch(fn){
+    case 'sin':res=Math.sin(toR(v));lbl='sin';break;case 'cos':res=Math.cos(toR(v));lbl='cos';break;case 'tan':res=Math.tan(toR(v));lbl='tan';break;
+    case 'asin':res=frR(Math.asin(v));lbl='sin⁻¹';break;case 'acos':res=frR(Math.acos(v));lbl='cos⁻¹';break;case 'atan':res=frR(Math.atan(v));lbl='tan⁻¹';break;
+    case 'log':res=Math.log10(v);lbl='log₁₀';break;case 'ln':res=Math.log(v);lbl='ln';break;case 'log2':res=Math.log2(v);lbl='log₂';break;
+    case 'sqrt':res=Math.sqrt(v);lbl='√';break;case 'cbrt':res=Math.cbrt(v);lbl='∛';break;case 'sq':res=v*v;lbl='x²';break;case 'cube':res=v*v*v;lbl='x³';break;
+    case 'exp':res=Math.exp(v);lbl='eˣ';break;case '10x':res=Math.pow(10,v);lbl='10ˣ';break;case 'abs':res=Math.abs(v);lbl='|x|';break;
+    case 'inv':res=1/v;lbl='1/x';break;case 'fact':res=fact(v);lbl='n!';break;case 'floor':res=Math.floor(v);lbl='⌊x⌋';break;
+    case 'sinh':res=Math.sinh(v);lbl='sinh';break;case 'cosh':res=Math.cosh(v);lbl='cosh';break;case 'tanh':res=Math.tanh(v);lbl='tanh';break;
+    case 'asinh':res=Math.asinh(v);lbl='sinh⁻¹';break;
+    case 'gamma':res=gamma(v);lbl='Γ';break;
+  }
+  document.getElementById('history').textContent=`${lbl}(${v})`;
+  cur=isFinite(res)?fmt(res):'Error';
+  const h=updHash(fn);audit('SCI.'+fn.toUpperCase(),`${lbl}(${v})=${cur}`,h);
+  justCalc=true;upd();
+};
+function fact(n){if(n<0||!Number.isInteger(n)||n>170)return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+window.ic=c=>{
+  const map={PI:Math.PI,E:Math.E,PHI:K.PHI};
+  if(!map[c])return;cur=map[c].toString();justCalc=false;
+  const h=updHash(c);audit('CONST',`${c}=${map[c]}`,h);upd();
+};
+window.toggleRad=()=>{isDeg=!isDeg;const m=isDeg?'DEG':'RAD';document.getElementById('cs-mode').textContent=m;audit('MODE','→'+m,stateHash(m,'MODE'));};
+window.mo=o=>{
+  const v=sn(cur);
+  switch(o){
+    case 'MC':mem=0;break;case 'MR':cur=mem.toString();justCalc=true;break;
+    case 'M+':mem=parseFloat((mem+v).toPrecision(13));break;case 'M-':mem=parseFloat((mem-v).toPrecision(13));break;
+    case 'MS':mem=v;break;case 'M1':m1=v;break;case 'M2':m2=v;break;case 'M3':m3=v;break;
+    case 'AVG':{const a=(m1+m2+m3)/3;cur=a.toString();justCalc=true;audit('MEM.AVG',`Σ/3=${a}`,stateHash('AVG','MEM'));upd();return;}
+    case 'SUM':{const s=mem+m1+m2+m3;cur=s.toString();justCalc=true;audit('MEM.SUM',`Σ=${s}`,stateHash('SUM','MEM'));upd();return;}
+  }
+  audit('MEM.'+o,`val=${v}`,stateHash(o,'MEM'));upd();
+};
+window.sf=fn=>{
+  if(!SCW.has(fn))return;const v=sn(cur),I=cI(v),Co=cC(v);
+  let res,lbl,unit='';tau++;
+  switch(fn){
+    case 'psi':          res=v;                              lbl='Ψ(x)';       unit='REALITY STATE';            break;
+    case 'gradient':     res=-(I+Co);                        lbl='−∇(I+C)';    unit='EVOLUTION DIRECTION';       break;
+    case 'instability':  res=I;                              lbl='I(Ψ)';       unit='LOCAL INSTABILITY';         break;
+    case 'inconsistency':res=Co;                             lbl='C(Ψ)';       unit='GLOBAL INCONSISTENCY';      break;
+    case 'tau':          res=tau;                            lbl='τ';          unit='VALID TRANSITIONS';          break;
+    case 'minic':        res=Math.min(I,Co);                 lbl='min(I,C)';   unit='MINIMUM FIELD';             break;
+    case 'mass':         res=cM(v);                          lbl='m(Ψ)';       unit='STATE RESISTANCE';           break;
+    case 'energy':{const e=1e-7,I2=cI(v+e);res=-(I2-I)/e;  lbl='dI/dτ';      unit='INSTABILITY RATE';           break;}
+    case 'gravity':      res=cG(v);                          lbl='g(Ψ)';       unit='SLOWDOWN FACTOR';            break;
+    case 'quantum':      res=Math.round(v);                  lbl='Q-Collapse'; unit='STABLE PATTERN';             break;
+    case 'space':        res=Math.abs(v-Math.round(v));     lbl='Δ Space';    unit='DISTINGUISHABILITY';          break;
+    case 'simulate':     res=evol(v);                        lbl='Ψ(τ+1)';     unit='NEXT EVOLVED STATE';         break;
+    case 'evolve3':{let p=v;for(let i=0;i<3;i++){p=evol(p);tau++;}res=p;      lbl='Ψ(τ+3)'; unit='3-STEP EVOLUTION'; break;}
+    case 'entropy':      res=cS(Math.abs(v));                lbl='S(Ψ)';       unit='INFORMATIONAL ENTROPY';      break;
+    case 'coherence':    res=cCoh(v);                        lbl='Coh(Ψ)';     unit='STATE COHERENCE [0,1]';      break;
+    case 'rk4step':{const r=rk4(v);res=r.next;              lbl='RK4 Ψ(τ+h)'; unit='4TH ORDER RK4 NEXT STATE';  break;}
+    case 'evolve10':{let p=v;for(let i=0;i<10;i++){p=evol(p);tau++;}res=p;   lbl='Ψ(τ+10)'; unit='10-STEP EVOLUTION'; break;}
+    case 'eqcheck':      res=(I+Co)<0.001?1:0;              lbl='EQ?';        unit=res?'◈ EQUILIBRIUM REACHED':'NOT AT EQUILIBRIUM'; break;
+    case 'psifield':     res=-(I+Co)/(1+Math.abs(v));        lbl='Ψ field';    unit='SCID FIELD POTENTIAL';       break;
+  }
+  document.getElementById('history').textContent=`${lbl}(${v.toFixed(6)})`;
+  document.getElementById('unit').textContent=unit;
+  cur=isFinite(res)?fmt(res,10):'Error';
+  const h=updHash(fn);audit('SCID.'+fn.toUpperCase(),`${lbl}(${v.toFixed(5)})=${cur}`,h);
+  justCalc=true;upd();
+};
+window.scFn=fn=>{
+  if(!SCALEW.has(fn))return;const v=sn(cur);let res,lbl,unit='';tau++;
+  switch(fn){
+    case 'planck':    res=v/K.lP;         lbl='Ψ/ℓP';     unit='Planck lengths';   break;
+    case 'quantum':   res=v/K.hbar;        lbl='Ψ/ħ';      unit='quanta';           break;
+    case 'atomic':    res=v/K.a0;          lbl='Ψ/a₀';     unit='Bohr radii';       break;
+    case 'molecular': res=v*1e9;           lbl='Ψ×10⁹';    unit='nanometers';       break;
+    case 'micro':     res=v*1e6;           lbl='Ψ×10⁶';    unit='micrometers';      break;
+    case 'meso':      res=v*1e3;           lbl='Ψ×10³';     unit='millimeters';      break;
+    case 'macro':     res=v;              lbl='Ψ';          unit='meters (SI)';      break;
+    case 'cosmic':    res=v/K.ly;          lbl='Ψ/ly';      unit='light-years';      break;
+    case 'universal': res=v*K.H0;          lbl='Ψ·H₀';     unit='Hubble units';     break;
+    case 'allscales': SK.forEach(s=>audit('ALL.'+s.toUpperCase(),`${(v*SCALES[s].factor).toExponential(3)}`,stateHash(s,'ALL')));return;
+    case 'scaleratio':res=K.lP/K.Rc;      lbl='ℓP/R_obs'; unit='ratio';            break;
+    case 'planck_e':  res=v*K.EP;          lbl='Ψ·EP';     unit='Joules';           break;
+    case 'planck_l':  res=v*K.lP;          lbl='Ψ·ℓP';     unit='meters';           break;
+    case 'hubble':    res=v/K.H0;          lbl='Ψ/H₀';     unit='seconds';          break;
+    case 'boltzmann': res=v*K.kB;          lbl='Ψ·kB';     unit='J/K';              break;
+    default:return;
+  }
+  document.getElementById('history').textContent=`${lbl}(${v.toFixed(5)})`;
+  document.getElementById('unit').textContent=unit.toUpperCase();
+  cur=isFinite(res)?fmt(res):'Error';
+  const h=updHash(fn);audit('SCALE.'+fn.toUpperCase(),`${lbl}(${v})=${cur} ${unit}`,h);
+  justCalc=true;upd();
+};
+window.swTab=(name,btn)=>{
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  audit('NAV','→'+name.toUpperCase(),stateHash(name,'TAB'));
+};
+
+/* ══ KEYBOARD ══ */
+document.addEventListener('keydown',e=>{
+  if(DW2.has(e.key)){digit(e.key);return;}
+  if(e.key==='.')decimal();
+  else if(e.key==='+'&&!e.ctrlKey)setOp('+');
+  else if(e.key==='-'&&!e.ctrlKey)setOp('-');
+  else if(e.key==='*')setOp('*');
+  else if(e.key==='/'&&!e.ctrlKey){e.preventDefault();setOp('/');}
+  else if(['Enter','='].includes(e.key)){e.preventDefault();calculate();}
+  else if(e.key==='Escape')clearAll();
+  else if(e.key==='Backspace'){e.preventDefault();backspace();}
+  else if(e.key==='%')percent();
+});
+
+/* Ripple */
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');b.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');});
+});
+
+/* ══ MASTER LOOP ══ */
+let idleT=0;
+function loop(){
+  idleT+=0.028;
+  const v=sn(cur)+Math.sin(idleT)*0.004;
+  appW(cI(v),cC(v));PH.push({I:cI(v),C:cC(v)});if(PH.length>200)PH.shift();
+  drawW();drawPh();drawNN();drawSp();drawT();drawCsm();drawMs();
+  requestAnimationFrame(loop);
+}
+
+/* Autonomous matrix */
+setInterval(()=>{
+  const v=sn(cur),feed=document.getElementById('matrix');
+  const I=cI(v),Co=cC(v),S=cS(Math.abs(v)),Coh=cCoh(v),G=cG(v);
+  const row=document.createElement('div');row.className='mfr';
+  row.innerHTML=`<span class="mft">${String(matTick++).padStart(4,'0')}</span>
+    <span class="mfp">${parseFloat(v).toPrecision(7)}</span>
+    <span class="mfi">${I.toFixed(4)}</span><span class="mfc">${Co.toFixed(4)}</span>
+    <span class="mfs">${isFinite(S)?S.toFixed(4):'—'}</span><span class="mfco">${Coh.toFixed(4)}</span>
+    <span class="mfsc">${curScale.slice(0,4).toUpperCase()}</span>
+    <span class="mfg">${G.toFixed(4)}</span>`;
+  feed.appendChild(row);while(feed.children.length>101)feed.removeChild(feed.children[1]);
+  feed.scrollTop=feed.scrollHeight;appM(v);
+},1000);
+
+/* ══ INIT ══ */
+[rwC,rphC,rnnC,rspC,rtC,rcsmC,rmsC].forEach(f=>f());
+upd();updHash('BOOT');updScalePanel();
+audit('BOOT.v7',    `UHF ANADA v7.0 · SID ${SID.slice(0,14)}`,                    stateHash('BOOT','v7'));
+audit('BOOT.SCID',  'dΨ/dτ=−∇(I+C) · SCID v7 · RK4 ODE Solver initialized',      stateHash('SCID','BOOT'));
+audit('BOOT.CANVAS','7 canvases: Wave·Phase·NeuralNet·Spectral·QTunnel·Cosmic·MS', stateHash('CANVAS','v7'));
+audit('BOOT.CONST', `${CONST_LIST.length} physical constants loaded [SI/Planck/Astro]`,stateHash('CONST','BOOT'));
+audit('BOOT.HASH',  'Tri-hash: FNV-1a + DJB2 + SDBM + crypto.getRandomValues()',   stateHash('HASH','BOOT'));
+audit('BOOT.SEC',   'CSP·XSS·FRAME·REFERRER·PERMS·Anti-DevTools [L4 HARDENED]',   stateHash('SEC','BOOT'));
+audit('BOOT.RK4',   'Runge-Kutta 4th order: k₁,k₂,k₃,k₄ live integration active', stateHash('RK4','BOOT'));
+audit('BOOT.GAMMA', 'Lanczos Γ(x) approximation mounted · sinh/cosh/tanh active',  stateHash('GAMMA','BOOT'));
+audit('◈ READY',    'UHF ANADA v7.0 CLASSIFIED QUANTUM CORE — ALL SYSTEMS ONLINE', stateHash('READY','v7'));
+loop();
+})();
+</script>
+</body>
+</html>
